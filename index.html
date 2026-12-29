@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="K-Bond"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app">
+<title>K-Bond</title>
+<style>
+:root{--bg:#0a0c10;--card:#11151a;--up:#1b2028;--ink:#eef1f5;--sub:#8c97a6;--line:#232a33;--buy:#62a8ff;--sell:#ff6b6b;--deal:#ffc53d;--hot:#2b2410;--ok:#19b38a;color-scheme:dark}
+:root[data-theme=light]{--bg:#e9ecf0;--card:#fff;--up:#f1f3f6;--ink:#11161d;--sub:#5d6877;--line:#e3e7ec;--buy:#1158c7;--sell:#cc1f2f;--deal:#8a5700;--hot:#fff3cf;--ok:#0b8a66;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.35 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;display:flex;justify-content:center;align-items:center;gap:36px}
+button,input,select{font:inherit;color:inherit;border:0;background:none;padding:0}button{cursor:pointer;text-align:left}:focus-visible{outline:2px solid var(--buy);outline-offset:-2px}p,h2{margin:0}
+#phone{position:relative;width:100%;height:100%;background:var(--card);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) 16px 8px;font-size:13px;color:var(--sub)}header b{font-size:18px;color:var(--ink);margin-right:auto}#dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+#off{background:var(--sell);color:#fff;font-size:14px;font-weight:600;padding:9px 16px;margin-bottom:10px!important}:root[data-theme=dark] #off{color:#1a0505}[hidden]{display:none!important}
+#kinds{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none;flex:none}#kinds button{flex:none;padding:8px 14px;border-radius:18px;background:var(--up);color:var(--sub);font-weight:600}#kinds button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+#find{display:flex;gap:8px;padding:0 16px 10px}#find input{flex:1;min-width:0;background:var(--up);border-radius:10px;padding:10px 12px;font-size:16px}#find input::placeholder{color:var(--sub)}#find select{background:var(--up);border-radius:10px;padding:0 8px;font-weight:600}
+#rows{flex:1;overflow-y:auto;border-top:1px solid var(--line);overscroll-behavior:contain}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;width:100%;padding:9px 16px 10px;border-bottom:1px solid var(--line)}.r.hot{background:var(--hot);box-shadow:inset 3px 0 var(--deal)}.r.new{animation:f 1.6s}@keyframes f{0%{background:var(--up)}}
+.t{grid-column:1/3;display:flex;gap:8px;align-items:baseline;min-width:0}.t b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t span{color:var(--sub);font-size:13px;flex:none}
+.c{white-space:nowrap;min-width:0}.c strong{font-size:18px;font-weight:600}.c em{font-style:normal;font-weight:600;font-size:12.5px;margin-left:5px}.c small{display:block;color:var(--sub);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}.c.no{color:var(--sub);font-size:14px;align-self:center}.w{grid-column:1/3}.sell{color:var(--sell)}.buy{color:var(--buy)}.deal{color:var(--deal)}
+.tag{font-style:normal;font-size:12px;font-weight:bold;color:var(--card);background:var(--deal);border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:2px}.none{padding:60px 16px;text-align:center;color:var(--sub)}
+nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);flex:none}nav button{text-align:center;padding:14px;font-size:16px;color:var(--sub);font-weight:600}nav button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 2px var(--ink)}
+#dim{position:absolute;inset:0;background:#0008;z-index:2}#sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow-y:auto;background:var(--card);border-radius:18px 18px 0 0;padding:18px 18px max(20px,env(safe-area-inset-bottom));z-index:3}#sheet h2{font-size:20px}#sheet .m{color:var(--sub);font-size:13.5px;margin:2px 0 6px}#sheet h3{font-size:14px;margin:16px 0 2px}
+.l{display:grid;grid-template-columns:62px 66px 1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}.l b{font-size:16.5px}.l span{font-size:13px}.l i{font-style:normal;color:var(--sub);font-size:13px}#sheet .x{width:100%;text-align:center;background:var(--up);border-radius:12px;padding:13px;margin-top:18px;font-weight:600}
+#lock{position:absolute;inset:0;background:var(--card);z-index:5;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px}#lock h2{font-size:26px}#lock p{color:var(--sub);font-size:14.5px;margin-bottom:10px}#lock input{background:var(--up);border-radius:12px;padding:15px;font-size:17px}#lock button:disabled{opacity:.5}#lock button{background:var(--ink);color:var(--card);border-radius:12px;padding:15px;text-align:center;font-weight:bold}
+#dot{background:var(--sub)}#dot.on{background:var(--ok)}#dot.bad{background:var(--sell)}#theme{padding:4px 0 4px 8px;font-size:17px}#fake{text-align:center;font-size:13px;color:var(--sub);padding:0 0 8px}.iss{font-style:normal;font-size:12px;font-weight:bold;color:var(--ok);border:1px solid;border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:2px}.c .x2{font-size:15.5px}.c .chk{color:#d08a00}.l{grid-template-columns:minmax(62px,auto) minmax(56px,auto) 1fr auto}.l>span:nth-child(3){min-width:0;overflow-wrap:anywhere}
+@media(min-width:700px){#phone{max-width:440px}}
+</style></head><body>
+<div id="phone"><header><b>K-Bond</b><i id="dot"></i><span id="ago">연결 중</span><button id="theme" aria-label="밝기 바꾸기">◐</button></header><p id="off" role="status" hidden></p><p id="fake" hidden>시험용 가짜 자료입니다</p>
+<div id="kinds"></div><div id="find"><input id="q" type="search" placeholder="종목·만기·이름" aria-label="검색"><select id="ten" aria-label="만기"></select></div><div id="rows"></div><nav id="nav"></nav>
+<div id="dim" hidden></div><div id="sheet" role="dialog" aria-label="종목 자세히" hidden></div>
+<form id="lock" hidden><h2>K-Bond</h2><p id="why"></p><input id="mail" type="email" autocomplete="username" placeholder="이메일" aria-label="이메일"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><button id="in">열기</button></form></div>
+<script>
+// 이 파일에는 호가도, 설정값도, 비밀번호도 없다. 접속 정보와 열쇠는 주소의 # 뒤에 있고 서버로 전송되지 않는다.
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const K=['국고','통안','특은','시은','공사','카드','캐피탈','회사채','CP/전단','예담','CD'],TEN=['전체 만기','~3개월','~6개월','~1년','~2년','2년~'],HOUR=60;
+const cfg=location.hash.slice(1).split('~'),API=cfg[0],DB=/^[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(cfg[1])?'https://'+cfg[1]:'',U8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+let kind='전체',view='호가',open=null,S={},meta=null,es=null,tok='',till=0,again=0;
+
+// ---- 받기 ----
+let key=null;async function unseal(s){key??=await crypto.subtle.importKey('raw',U8(cfg[2]),'AES-GCM',false,['decrypt']);const a=U8(s),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.subarray(0,12)},key,a.subarray(12));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+async function call(u,o){const r=await fetch(u,o),j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(String(j.error?.message||j.error||r.status));e.auth=r.status==400||r.status==401||r.status==403;throw e}return j}
+async function token(){
+  if(tok&&Date.now()<till)return tok;const j=await call('https://securetoken.googleapis.com/v1/token?key='+API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(get('kp-rt')||'')});
+  tok=j.id_token;till=Date.now()+33e5;put('kp-rt',j.refresh_token);put('kp-uid',j.user_id);return tok}
+let Q=Promise.resolve();const take=(p,v)=>Q=Q.then(()=>apply(p,v)).catch(()=>{note('자료를 풀지 못했습니다. PC에서 핸드폰용 주소를 다시 복사해 주세요')}); // 받은 순서대로
+async function apply(path,v){
+  const p=path.split('/').filter(Boolean);
+  if(!p.length){if(v&&v.s!==undefined||v===null||v.m){S={};meta=v?.m||null;for(const k in v?.s||{})S[k]=await unseal(v.s[k])}}
+  else if(p[0]=='m')meta=p.length>1?{...meta,[p[1]]:v}:v;
+  else if(p[0]=='s'){if(p.length==1){S={};for(const k in v||{})S[k]=await unseal(v[k])}else if(v==null)delete S[p[1]];else S[p[1]]=await unseal(v)}
+}
+async function listen(){
+  clearTimeout(again);es?.close();es=null;if(document.hidden)return;
+  try{const t=await token();if(document.hidden)return;const e=es=new EventSource(DB+'/b/'+get('kp-uid')+'.json?auth='+t);
+    e.addEventListener('put',x=>{const d=JSON.parse(x.data);take(d.path,d.data).then(show)});
+    e.addEventListener('patch',x=>{const d=JSON.parse(x.data);for(const k in d.data)take(d.path+'/'+k,d.data[k]);Q.then(show)});
+    e.addEventListener('auth_revoked',()=>{till=0;listen()});e.addEventListener('cancel',()=>note('저장소가 거절했습니다. 규칙을 확인해 주세요'));
+    e.onerror=()=>{if(es!=e)return;e.close();es=null;till=Math.min(till,Date.now()+6e4);again=setTimeout(listen,3000)};
+  }catch(e){if(e.auth){put('kp-rt',null);lock('다시 로그인해 주세요')}else again=setTimeout(listen,4000)}
+}
+let err='';const note=t=>{err=t;tell()},show=()=>{rows();if(open)sheet();tell()};
+function tell(){
+  const a=meta?.t?Math.max(0,Math.round((Date.now()-meta.t)/1000)):null,c=meta?.c?Math.round((Date.now()-meta.c)/1000):0,bad=err||(!navigator.onLine?'핸드폰이 인터넷에 연결되지 않았습니다':a==null?'':a>45?'PC에서 새 자료가 안 옵니다':c>75?'PC의 수집기(검은 창)가 멈췄습니다':'');
+  const t=meta?.t?new Date(a>45?meta.t:meta.c||meta.t):null;$('off').hidden=!bad;$('off').textContent=bad+(t&&!err?' · '+hm(t.getHours()*60+t.getMinutes())+' 자료':'');$('dot').className=bad?'bad':a==null?'':'on';$('ago').textContent=a==null?(es&&!meta&&S?'자료 기다리는 중':'연결 중'):bad?'멈춤':a<12?'실시간':a+'초 전';$('fake').hidden=!meta?.f;
+}
+function lock(t){$('lock').hidden=false;$('why').textContent=t}
+$('lock').onsubmit=async e=>{e.preventDefault();$('in').disabled=true;try{const j=await call('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('mail').value.trim(),password:$('pw').value,returnSecureToken:true})});tok=j.idToken;till=Date.now()+33e5;put('kp-rt',j.refreshToken);put('kp-uid',j.localId);$('pw').value='';$('lock').hidden=true;listen()}catch(x){$('why').textContent=x.auth?(/TOO_MANY/.test(x.message)?'여러 번 틀려 잠시 막혔습니다. 조금 뒤에 다시 해주세요':'이메일이나 비밀번호가 다릅니다'):'인터넷 연결을 확인해 주세요'}$('in').disabled=false};
+
+// ---- 화면. 한 종목: [이름,만기,정렬,만기칸,민평,팔자,사자,거래,발행], 호가: [가격,레벨,이름들,수량,분,표시,확인] ----
+const hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),now=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()},qty=q=>q?(/^\d+$/.test(q)?(+q).toLocaleString()+'억':q):'';
+const who=w=>{const a=w.split(', ');return a[0]+(a.length>1?' 외 '+(a.length-1)+'명':'')};
+function cell(a,c,tag){if(!a.length)return el('span','c no','대치 없음');const q=a[0],e=el('span','c'+(tag?' w':''));if(tag||q[5])e.append(el('i',tag?'tag':'iss',q[5]&&!tag?q[5]:tag));e.append(el('strong',c+(/^[\d.]+$/.test(q[0])?'':' x2'),q[0]));if(q[1])e.append(el('em',c,q[1]));if(q[6])e.append(el('em','chk','확인'));e.append(el('small','',[who(q[2]),qty(q[3]),q[5]=='정리'?'정리 글':hm(q[4])].filter(Boolean).join(' · ')));return e}
+function rows(){
+  const w=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),t=$('ten').selectedIndex,min=w.length||view=='거래'?-1:now()-HOUR,L=[]; // 평소에는 최근 1시간, 검색하면 오늘 전체
+  for(const s in S){const k=K[+s.slice(1)];if(kind!='전체'&&k!=kind)continue;for(const b of S[s]){if(t&&b[3]!=t)continue;const f=a=>a.filter(q=>q[4]>=min),p=f(b[5]),z=f(b[6]),d=f(b[7]),v=f(b[8]);if(view=='거래'?!d.length:!(p.length+z.length+d.length+v.length))continue;
+    if(w.length){const h=[k,b[0],b[1],...b.slice(5).flat().map(q=>q[2])].join(' ').toLowerCase();if(!w.every(x=>h.includes(x)))continue}L.push([b,s,p.length?p:v,z,d])}}
+  L.sort((x,y)=>x[0][2]-y[0][2]||(x[0][0]<y[0][0]?-1:1));const y=$('rows').scrollTop;
+  $('rows').replaceChildren(...L.slice(0,400).map(([b,s,p,z,d])=>{const r=el('button','r'+(d.length&&view=='호가'?' hot':'')),h=el('span','t');h.append(el('b','',b[0]),el('span','',b[1]));r.append(h);if(d.length)r.append(cell(d,'deal','거래'));else r.append(cell(p,'sell'),cell(z,'buy'));r.onclick=()=>{open=[s,b[0],b[1]];sheet()};return r}));
+  if(!L.length)$('rows').append(el('p','none',!meta?'자료를 기다리는 중':view=='거래'?'오늘 거래 없음':w.length?'오늘 호가 없음':'최근 1시간 호가 없음'));$('rows').scrollTop=y;
+}
+function sheet(){
+  const b=open&&(S[open[0]]||[]).find(b=>b[0]==open[1]&&b[1]==open[2]),s=$('sheet'),y=s.scrollTop;s.hidden=$('dim').hidden=!b;if(!b){open=null;return}const x=el('button','x','닫기');x.onclick=()=>{open=null;sheet()};
+  s.replaceChildren(el('h2','',b[0]),el('p','m',[K[+open[0].slice(1)],b[1]&&'만기 '+b[1],b[4]!=null&&'민평 '+b[4].toFixed(3)].filter(Boolean).join(' · ')));
+  for(const [t,a,c] of [['거래',b[7],'deal'],['발행',b[8],'sell'],['팔자',b[5],'sell'],['사자',b[6],'buy']]){if(!a.length&&/거래|발행/.test(t))continue;s.append(el('h3',c,t));if(!a.length)s.append(el('p','m','대치 없음'));for(const q of a){const l=el('div','l');l.append(el('b',c,q[0]),el('span',c,q[1]),el('span','',[q[2],qty(q[3]),q[5],q[6]?'확인 필요':''].filter(Boolean).join(' · ')),el('i','',q[5]=='정리'?'':hm(q[4])));s.append(l)}}
+  s.append(x);s.scrollTop=y;
+}
+const seg=(id,a,g,f)=>$(id).replaceChildren(...a.map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==g());b.onclick=()=>{f(k);draw();$('rows').scrollTop=0;$('kinds').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'})};return b}));
+function draw(){seg('kinds',['전체',...K],()=>kind,v=>{kind=v;put('kp-kind',v)});seg('nav',['호가','거래'],()=>view,v=>view=v);rows()}
+$('dim').onclick=()=>{open=null;sheet()};$('q').oninput=rows;$('ten').append(...TEN.map(t=>new Option(t)));$('ten').onchange=rows;
+const th=t=>{document.documentElement.dataset.theme=t;put('kp-theme',t)};$('theme').onclick=()=>th(document.documentElement.dataset.theme=='dark'?'light':'dark');th(get('kp-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));if(['전체',...K].includes(get('kp-kind')))kind=get('kp-kind');
+document.addEventListener('visibilitychange',()=>{if(document.hidden){es?.close();es=null;clearTimeout(again)}else if($('lock').hidden)listen()});addEventListener('online',()=>$('lock').hidden&&listen());
+draw();setInterval(tell,1000);setInterval(()=>!document.hidden&&rows(),60000);
+if(!API||!DB||!cfg[2])note('PC에서 복사한 핸드폰용 주소로 열어 주세요');else if(!get('kp-rt'))lock('이 핸드폰에서 처음 한 번만 로그인합니다');else listen();
+</script></body></html>
