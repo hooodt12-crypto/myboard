@@ -3,45 +3,58 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app">
 <title>K-Bond</title>
 <style>
-:root{--bg:#0a0c10;--card:#11151a;--up:#1b2028;--ink:#eef1f5;--sub:#8c97a6;--line:#232a33;--buy:#62a8ff;--sell:#ff6b6b;--deal:#ffc53d;--hot:#2b2410;--ok:#19b38a;color-scheme:dark}
-:root[data-theme=light]{--bg:#e9ecf0;--card:#fff;--up:#f1f3f6;--ink:#11161d;--sub:#5d6877;--line:#e3e7ec;--buy:#1158c7;--sell:#cc1f2f;--deal:#8a5700;--hot:#fff3cf;--ok:#0b8a66;color-scheme:light}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.35 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;display:flex;justify-content:center;align-items:center;gap:36px}
-button,input,select{font:inherit;color:inherit;border:0;background:none;padding:0}button{cursor:pointer;text-align:left}:focus-visible{outline:2px solid var(--buy);outline-offset:-2px}p,h2{margin:0}
-#phone{position:relative;width:100%;height:100%;background:var(--card);display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) 16px 8px;font-size:13px;color:var(--sub)}header b{font-size:18px;color:var(--ink);margin-right:auto}#dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-#off{background:var(--sell);color:#fff;font-size:14px;font-weight:600;padding:9px 16px;margin-bottom:10px!important}:root[data-theme=dark] #off{color:#1a0505}[hidden]{display:none!important}
-#kinds{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none;flex:none}#kinds button{flex:none;padding:8px 14px;border-radius:18px;background:var(--up);color:var(--sub);font-weight:600}#kinds button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-#find{display:flex;gap:8px;padding:0 16px 10px}#find input{flex:1;min-width:0;background:var(--up);border-radius:10px;padding:10px 12px;font-size:16px}#find input::placeholder{color:var(--sub)}#find select{background:var(--up);border-radius:10px;padding:0 8px;font-weight:600}
-#rows{flex:1;overflow-y:auto;border-top:1px solid var(--line);overscroll-behavior:contain}
-.r{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;width:100%;padding:9px 16px 10px;border-bottom:1px solid var(--line)}.r.hot{background:var(--hot);box-shadow:inset 3px 0 var(--deal)}.r.new{animation:f 1.6s}@keyframes f{0%{background:var(--up)}}
-.t{grid-column:1/3;display:flex;gap:8px;align-items:baseline;min-width:0}.t b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t span{color:var(--sub);font-size:13px;flex:none}
-.c{white-space:nowrap;min-width:0}.c strong{font-size:18px;font-weight:600}.c em{font-style:normal;font-weight:600;font-size:12.5px;margin-left:5px}.c small{display:block;color:var(--sub);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}.c.no{color:var(--sub);font-size:14px;align-self:center}.w{grid-column:1/3}.sell{color:var(--sell)}.buy{color:var(--buy)}.deal{color:var(--deal)}
-.tag{font-style:normal;font-size:12px;font-weight:bold;color:var(--card);background:var(--deal);border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:2px}.none{padding:60px 16px;text-align:center;color:var(--sub)}
-nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);flex:none}nav button{text-align:center;padding:14px;font-size:16px;color:var(--sub);font-weight:600}nav button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 2px var(--ink)}
-#dim{position:absolute;inset:0;background:#0008;z-index:2}#sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow-y:auto;background:var(--card);border-radius:18px 18px 0 0;padding:18px 18px max(20px,env(safe-area-inset-bottom));z-index:3}#sheet h2{font-size:20px}#sheet .m{color:var(--sub);font-size:13.5px;margin:2px 0 6px}#sheet h3{font-size:14px;margin:16px 0 2px}
-.l{display:grid;grid-template-columns:62px 66px 1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}.l b{font-size:16.5px}.l span{font-size:13px}.l i{font-style:normal;color:var(--sub);font-size:13px}#sheet .x{width:100%;text-align:center;background:var(--up);border-radius:12px;padding:13px;margin-top:18px;font-weight:600}
-#lock{position:absolute;inset:0;background:var(--card);z-index:5;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px}#lock h2{font-size:26px}#lock p{color:var(--sub);font-size:14.5px;margin-bottom:10px}#lock input{background:var(--up);border-radius:12px;padding:15px;font-size:17px}#lock button:disabled{opacity:.5}#lock button{background:var(--ink);color:var(--card);border-radius:12px;padding:15px;text-align:center;font-weight:bold}
-#dot{background:var(--sub)}#dot.on{background:var(--ok)}#dot.bad{background:var(--sell)}#theme{padding:4px 0 4px 8px;font-size:17px}#fake{text-align:center;font-size:13px;color:var(--sub);padding:0 0 8px}.iss{font-style:normal;font-size:12px;font-weight:bold;color:var(--ok);border:1px solid;border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:2px}.c .x2{font-size:15.5px}.c .chk{color:#d08a00}.l{grid-template-columns:minmax(62px,auto) minmax(56px,auto) 1fr auto}.l>span:nth-child(3){min-width:0;overflow-wrap:anywhere}
-@media(min-width:700px){#phone{max-width:440px}}
-#find select{padding:0 6px;font-size:14.5px}#cnt{padding:7px 16px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}.r{content-visibility:auto;contain-intrinsic-size:auto 85px}.old{opacity:.6}
-.raw{display:block;width:100%;background:var(--up);border-radius:10px;padding:10px 12px;margin-top:7px}.raw:active{opacity:.6}.raw small{display:block;color:var(--sub);font-size:12.5px}.raw span{white-space:pre-line;overflow-wrap:anywhere;font-size:14.5px}#toast{position:absolute;left:16px;right:16px;bottom:78px;background:var(--ink);color:var(--card);border-radius:12px;padding:12px 14px;font-size:14px;z-index:4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* 낮은 행: 종목 | 팔자 | 사자 를 나란히, 두 줄 */
-.r{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:0 8px;padding:5px 12px;align-items:center;line-height:1.25;contain-intrinsic-size:auto 46px}.t{grid-column:auto;display:block}.t b,.t span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t b{font-size:14.5px}.t span{font-size:12px}
-.c{overflow:hidden;text-overflow:ellipsis}.c strong{font-size:16px}.c .x2{font-size:14px}.c em{font-size:12px;margin-left:4px}.c small{font-size:12px}.c.no{font-size:12px}.w{grid-column:2/4}.iss,.tag{font-size:11px;padding:0 3px;margin-right:4px;vertical-align:1px}
-header{padding-bottom:4px}#kinds{padding-bottom:6px}#kinds button{padding:6px 12px}#find{padding-bottom:7px}#find input{padding:7px 12px}#cnt{padding:4px 12px;font-size:12px}nav button{padding:10px}
-.t b.lg{font-size:12.5px;letter-spacing:-.03em}.t b{white-space:normal;overflow-wrap:anywhere}.c{white-space:normal}.c strong,.c em,.c small{white-space:nowrap}.c em{display:inline-block}
-@media(max-width:385px){.r{padding:5px 10px;gap:0 6px}.c strong{font-size:15px}.c .x2{font-size:13px}.c em{font-size:11.5px;margin-left:3px}.c small{font-size:11.5px;letter-spacing:-.02em}}
+:root{--bg:#07090c;--card:#11151a;--up:#1c222b;--ink:#eef1f5;--sub:#939dab;--line:#222932;--buy:#62a8ff;--sell:#ff6b6b;--deal:#ffc53d;--ok:#19b38a;--new:#171e29;color-scheme:dark}
+:root[data-theme=light]{--bg:#dfe3e8;--card:#fff;--up:#eff2f5;--ink:#11161d;--sub:#5d6877;--line:#e3e7ec;--buy:#1158c7;--sell:#cc1f2f;--deal:#8a5700;--ok:#0b8a66;--new:#f3f7fd;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.3 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;display:flex;justify-content:center}
+button,input,select{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0}button{cursor:pointer;text-align:left}:focus-visible{outline:2px solid var(--buy);outline-offset:-2px}h2,h3,p{margin:0}
+#ph{position:relative;width:100%;height:100%;background:var(--card);display:flex;flex-direction:column;overflow:hidden}@media(min-width:700px){#ph{max-width:440px}}
+/* 위: 지금 무엇을 보고 있는지 한 줄 */
+header{display:flex;align-items:center;gap:6px;padding:max(12px,env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line);min-height:50px;flex:none}
+#ttl{flex:1;min-width:0;display:flex;align-items:baseline;font-size:15px;font-weight:700;white-space:nowrap}#ttl span{overflow:hidden;text-overflow:ellipsis}#ttl small{flex:none;font-size:13px;font-weight:600;color:var(--buy);margin-left:6px}
+#dot{width:7px;height:7px;border-radius:50%;background:var(--sub);flex:none}#dot.on{background:var(--ok)}#dot.bad{background:var(--sell)}#ago{font-size:12.5px;color:var(--sub);flex:none}#th{font-size:17px;color:var(--sub);padding:4px 0 4px 6px}
+#off{background:var(--sell);color:#fff;font-size:14px;font-weight:600;padding:8px 16px;flex:none}:root[data-theme=dark] #off{color:#1a0505}#fake{text-align:center;font-size:13px;color:var(--sub);padding:5px;flex:none}
+#list{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#list::-webkit-scrollbar{display:none}
+.none{padding:70px 24px;text-align:center;color:var(--sub)}.sell{color:var(--sell)}.buy{color:var(--buy)}.deal{color:var(--deal)}.sb{color:var(--sub)}.chk{color:#d08a00!important}
+.iss{font-style:normal;font-size:11px;font-weight:bold;color:var(--ok);border:1px solid;border-radius:4px;padding:0 3px;margin-right:4px;vertical-align:1px}
+/* 내 조건: 최신순, 왼쪽 종목 오른쪽 가격 */
+.sec{padding:8px 16px 4px;font-size:12.5px;color:var(--sub);font-weight:600}.sec.n{color:var(--buy)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;padding:4px 16px;border-bottom:1px solid var(--line);align-items:center;line-height:1.22}.r.new{background:var(--new)}.pop{animation:pop 1.4s}@keyframes pop{0%{background:var(--up)}}
+.r b{display:block;font-size:15px;overflow-wrap:anywhere}.r b.lg{font-size:13.5px;letter-spacing:-.02em}b i.st{font-style:normal;color:var(--deal);margin-right:3px}.r small{display:block;font-size:12px;color:var(--sub);white-space:nowrap}
+.p{display:flex;gap:14px;text-align:right}.p strong{font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}.p .x2{font-size:14px}.p em{font-style:normal;font-size:12px;font-weight:600;margin-left:5px}.old .p,.od{opacity:.6}
+#pill{position:absolute;top:62px;left:50%;transform:translateX(-50%);background:var(--buy);color:var(--card);font-weight:700;font-size:14px;border-radius:20px;padding:9px 16px;z-index:3}
+/* 전체·거래: 종목 | 팔자 | 사자 자리 고정 */
+.g,.r3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:0 8px;width:100%;padding:4px 14px;align-items:center;line-height:1.24}.g{position:sticky;top:0;z-index:2;height:25px;background:var(--card);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600}
+.r3{border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 44px}.r3 b{display:block;font-size:14.5px;overflow-wrap:anywhere}.r3 b.lg{font-size:12.5px;letter-spacing:-.03em}.r3 small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r3 strong{font-size:16px;font-weight:600;white-space:nowrap}.r3 .x2{font-size:14px}.r3 em{font-style:normal;font-weight:600;font-size:12px;margin-left:4px;display:inline-block;white-space:nowrap}.r3 .no{font-size:12px;color:var(--sub)}.r3 .w{grid-column:2/4}.wh{font-size:14px;min-width:0;overflow-wrap:anywhere}
+/* 3개월 줄: 묶음 아래에 붙고, 묶음이 길면 화면 아래에 걸려 있어 지금 어디쯤인지 보인다 */
+.ql{position:sticky;bottom:0;z-index:1;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:3px 14px;font-size:13.5px;font-weight:700}.ql::after{content:"";flex:1;height:2px;background:var(--sub);opacity:.5;border-radius:1px}.ql small{color:var(--sub);font-size:12px;font-weight:600;margin-left:-4px}
+/* 아래: 엄지로 누르는 곳 */
+#fil{border-top:1px solid var(--line);flex:none}#fil .f{display:flex;gap:7px;padding:9px 12px 0}#fil input{flex:1;min-width:0;background:var(--up);border-radius:11px;padding:9px 12px;font-size:16px}#fil input::placeholder{color:var(--sub);font-size:14.5px}.fb,select{background:var(--up);border-radius:11px;padding:9px 10px;font-size:14px;font-weight:600;flex:none}select{font-size:16px;padding:8px 6px}.fb.on{color:var(--buy)}select:disabled{opacity:.35}
+#tags{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px 12px 0}#tags button{flex:none;font-size:13.5px;font-weight:600;border:1px solid var(--buy);color:var(--buy);border-radius:16px;padding:5px 11px}
+#bar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 12px}#bar::-webkit-scrollbar,#tags::-webkit-scrollbar{display:none}.chip{flex:none;padding:8px 13px;border-radius:18px;background:var(--up);color:var(--sub);font-weight:600;font-size:14.5px}.chip[aria-pressed=true]{background:var(--ink);color:var(--card)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);flex:none}nav button{text-align:center;padding:12px 0;color:var(--sub);font-weight:600}nav button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 2px var(--ink)}
+/* 아래에서 올라오는 창 */
+#dim{position:absolute;inset:0;background:#000a;z-index:4}#sh{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow-y:auto;background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));z-index:5;scrollbar-width:none;overscroll-behavior:contain}
+.hd{display:flex;align-items:start;gap:10px;margin-bottom:12px}.hd div{flex:1;min-width:0}.hd h2{font-size:20px;overflow-wrap:anywhere}.hd p{font-size:13px;color:var(--sub);margin-top:2px}.star{flex:none;font-size:14px;font-weight:600;background:var(--up);border-radius:18px;padding:8px 13px;color:var(--sub)}.star.on{color:var(--deal)}
+.q{background:var(--up);border-radius:14px;margin-top:8px;overflow:hidden}.q .a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;padding:10px 13px 8px}.q .a strong{font-size:18px}.q .a em{font-style:normal;font-weight:600;font-size:13px}.q .a span{margin-left:auto;font-size:13px;color:var(--sub);text-align:right;overflow-wrap:anywhere}
+.q .t{display:flex;gap:10px;width:100%;align-items:center;padding:8px 13px 10px;border-top:1px solid var(--line);font-size:14px}.q .t span{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}.q .t.cut span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.q .t i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--buy);flex:none}.q .t:active{opacity:.6}.q .mo{display:block;width:100%;padding:2px 13px 10px;font-size:13px;font-weight:600;color:var(--sub)}
+.lab{font-size:13px;color:var(--sub);font-weight:600;margin:16px 0 8px}.wr{display:flex;flex-wrap:wrap;gap:7px}.wr .chip{padding:10px 15px;border-radius:20px}.wr.rq{gap:5px;flex-wrap:nowrap}.wr.rq .chip{padding:9px 0;font-size:13.5px;letter-spacing:-.02em;flex:1 1 auto;text-align:center}.go{width:100%;text-align:center;background:var(--ink);color:var(--card);border-radius:14px;padding:15px;margin-top:20px;font-weight:700}.go.g2{background:var(--up);color:var(--ink);margin-top:14px}
+.rg{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:10px}.rg>span{display:grid;grid-template-columns:1.1fr 1fr;gap:5px}.rg select{width:100%;min-width:0;padding:12px 4px}.rg i{font-style:normal;color:var(--sub);font-weight:700}
+#to{position:absolute;left:16px;right:16px;bottom:84px;background:var(--ink);color:var(--card);border-radius:12px;padding:12px 14px;font-size:14px;z-index:6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lock{position:absolute;inset:0;background:var(--card);z-index:7;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px}#lock h2{font-size:26px}#lock p{color:var(--sub);font-size:14.5px;margin-bottom:10px}#lock input{background:var(--up);border-radius:12px;padding:15px;font-size:17px}#lock button:disabled{opacity:.5}#lock button{background:var(--ink);color:var(--card);border-radius:12px;padding:15px;text-align:center;font-weight:bold}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
 </style></head><body>
-<div id="phone"><header><b>K-Bond</b><i id="dot"></i><span id="ago">연결 중</span><button id="theme" aria-label="밝기 바꾸기">◐</button></header><p id="off" role="status" hidden></p><p id="fake" hidden>시험용 가짜 자료입니다</p>
-<div id="kinds"></div><div id="find"><input id="q" type="search" placeholder="검색" aria-label="종목·만기·이름 검색"><select id="win" aria-label="표시 시간"></select><select id="ten" aria-label="만기"></select></div><div id="rows"></div><nav id="nav"></nav>
-<div id="dim" hidden></div><div id="sheet" role="dialog" aria-label="종목 자세히" hidden></div>
-<div id="toast" role="status" hidden></div><form id="lock" hidden><h2>K-Bond</h2><p id="why"></p><input id="mail" type="email" autocomplete="username" placeholder="이메일" aria-label="이메일"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><button id="in">열기</button></form></div>
+<div id="ph"><header><button id="ttl"></button><i id="dot"></i><span id="ago">연결 중</span><button id="th" aria-label="밝기 바꾸기">◐</button></header><p id="off" role="status" hidden></p><p id="fake" hidden>시험용 가짜 자료입니다</p>
+<div id="list"></div><button id="pill" hidden></button>
+<div id="fil" hidden><div id="tags" hidden></div><form class="f" id="ff"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="종목·만기 (28/10)" aria-label="종목, 만기, 이름 검색"><button id="mt" type="button" class="fb"></button><select id="win" aria-label="표시 시간"></select></form><div id="bar"></div></div><nav id="nav"></nav>
+<div id="dim" hidden></div><div id="sh" role="dialog" aria-label="자세히" hidden></div><div id="to" role="status" hidden></div>
+<form id="lock" hidden><h2>K-Bond</h2><p id="why"></p><input id="mail" type="email" autocomplete="username" placeholder="이메일" aria-label="이메일"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><button id="in">열기</button></form></div>
 <script>
 // 이 파일에는 호가도, 설정값도, 비밀번호도 없다. 접속 정보와 열쇠는 주소의 # 뒤에 있고 서버로 전송되지 않는다.
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-const K=['국고','통안','특은','시은','공사','카드','캐피탈','회사채','CP/전단','예담','CD'],TEN=['전체 만기','~3개월','~6개월','~1년','~2년','2년~'],WIN=[['오늘 전체',0],['최근 1시간',60],['최근 30분',30],['최근 10분',10]];
+const K=['국고','통안','특은','시은','공사','카드','캐피탈','회사채','CP/전단','예담','CD'],WN=[['오늘 전체',0],['1시간',60],['30분',30],['10분',10]];
 const cfg=location.hash.slice(1).split('~'),API=cfg[0],DB=/^[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(cfg[1])?'https://'+cfg[1]:'',U8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-let kind='전체',view='호가',open=null,S={},X={},meta=null,es=null,tok='',till=0,again=0;
+let open=null,dirty=false,S={},X={},meta=null,es=null,tok='',till=0,again=0;
 
 // ---- 받기 ----
 let key=null;async function unseal(s){key??=await crypto.subtle.importKey('raw',U8(cfg[2]),'AES-GCM',false,['decrypt']);const a=U8(s),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.subarray(0,12)},key,a.subarray(12));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
@@ -51,7 +64,7 @@ async function token(){
   tok=j.id_token;till=Date.now()+33e5;put('kp-rt',j.refresh_token);put('kp-uid',j.user_id);return tok}
 let Q=Promise.resolve();const take=(p,v)=>Q=Q.then(()=>apply(p,v)).catch(()=>{note('자료를 풀지 못했습니다. PC에서 핸드폰용 주소를 다시 복사해 주세요')}); // 받은 순서대로
 async function apply(path,v){
-  const p=path.split('/').filter(Boolean);
+  const p=path.split('/').filter(Boolean);if(p[0]!='m')dirty=true;
   if(!p.length){if(v&&v.s!==undefined||v===null||v.m){const a={},b={};for(const k in v?.s||{})a[k]=await unseal(v.s[k]);for(const k in v?.r||{})b[k]=await unseal(v.r[k]);S=a;X=b;meta=v?.m||null}}
   else if(p[0]=='m')meta=p.length>1?{...meta,[p[1]]:v}:v;
   else if(p[0]=='s'){if(p.length==1){S={};for(const k in v||{})S[k]=await unseal(v[k])}else if(v==null)delete S[p[1]];else S[p[1]]=await unseal(v)}
@@ -66,7 +79,7 @@ async function listen(){
     e.onerror=()=>{if(es!=e)return;e.close();es=null;till=Math.min(till,Date.now()+6e4);again=setTimeout(listen,3000)};
   }catch(e){if(e.auth){put('kp-rt',null);lock('다시 로그인해 주세요')}else again=setTimeout(listen,4000)}
 }
-let err='';const note=t=>{err=t;tell()},show=()=>{rows();if(open)sheet();tell()};
+let err='';const note=t=>{err=t;tell()};
 function tell(){
   const a=meta?.t?Math.max(0,Math.round((Date.now()-meta.t)/1000)):null,c=meta?.c?Math.round((Date.now()-meta.c)/1000):0,bad=err||(!navigator.onLine?'핸드폰이 인터넷에 연결되지 않았습니다':a==null?'':a>45?'PC에서 새 자료가 안 옵니다':c>75?'PC의 수집기(검은 창)가 멈췄습니다':'');
   const t=meta?.t?new Date(a>45?meta.t:meta.c||meta.t):null;$('off').hidden=!bad;$('off').textContent=bad+(t&&!err?' · '+hm(t.getHours()*60+t.getMinutes())+' 자료':'');$('dot').className=bad?'bad':a==null?'':'on';$('ago').textContent=a==null?(es&&!meta&&S?'자료 기다리는 중':'연결 중'):bad?'멈춤':a<12?'실시간':a+'초 전';$('fake').hidden=!meta?.f;
@@ -74,33 +87,102 @@ function tell(){
 function lock(t){$('lock').hidden=false;$('why').textContent=t}
 $('lock').onsubmit=async e=>{e.preventDefault();$('in').disabled=true;try{const j=await call('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('mail').value.trim(),password:$('pw').value,returnSecureToken:true})});tok=j.idToken;till=Date.now()+33e5;put('kp-rt',j.refreshToken);put('kp-uid',j.localId);$('pw').value='';$('lock').hidden=true;listen()}catch(x){$('why').textContent=x.auth?(/TOO_MANY/.test(x.message)?'여러 번 틀려 잠시 막혔습니다. 조금 뒤에 다시 해주세요':'이메일이나 비밀번호가 다릅니다'):'인터넷 연결을 확인해 주세요'}$('in').disabled=false};
 
-// ---- 화면. 한 종목: [이름,만기,정렬,만기칸,민평,팔자,사자,거래,발행], 호가: [가격,레벨,이름들,수량,분,표시,확인] ----
-const hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),now=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()},qty=q=>q?(/^\d+$/.test(q)?(+q).toLocaleString()+'억':q):'';
-const who=w=>{const a=w.split(', ');return a[0]+(a.length>1?' 외 '+(a.length-1)+'명':'')};
-function cell(a,c,tag){if(!a.length)return el('span','c no','대치 없음');const q=a[0],e=el('span','c'+(tag?' w':'')+(!tag&&q[4]<now()-60?' old':''));if(tag||q[5])e.append(el('i',tag?'tag':'iss',q[5]&&!tag?q[5]:tag));e.append(el('strong',c+(/^[\d.]+$/.test(q[0])?'':' x2'),q[0]));if(q[1])e.append(el('em',c,q[1]));if(q[6])e.append(el('em','chk','확인'));e.append(el('small','',[who(q[2]),tag&&qty(q[3]),q[5]=='정리'?'정리 글':hm(q[4])].filter(Boolean).join(tag?' · ':' ')));return e}
-function rows(){
-  const hot=now()-60,w=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),t=$('ten').selectedIndex,wi=WIN[$('win').selectedIndex],min=w.length||view=='거래'||!wi[1]?-1:now()-wi[1],L=[]; // 검색과 거래는 언제나 오늘 전체
-  for(const s in S){const k=K[+s.slice(1)];if(kind!='전체'&&k!=kind)continue;for(const b of S[s]){if(t&&b[3]!=t)continue;const f=a=>a.filter(q=>q[4]>=min),g=a=>f(a).sort((x,y)=>(x[4]<hot)-(y[4]<hot)),p=g(b[5]),z=g(b[6]),d=f(b[7]),v=g(b[8]);if(view=='거래'?!d.length:!(p.length+z.length+d.length+v.length))continue;
-    if(w.length){const h=[k,b[0],b[1],...b.slice(5).flat().map(q=>q[2])].join(' ').toLowerCase();if(!w.every(x=>h.includes(x)))continue}L.push([b,s,p.length?p:v,z,d])}}
-  L.sort((x,y)=>x[0][2]-y[0][2]||(x[0][0]<y[0][0]?-1:1));const y=$('rows').scrollTop;
-  $('rows').replaceChildren(...L.map(([b,s,p,z,d])=>{const r=el('button','r'+(d.length&&view=='호가'?' hot':'')),h=el('span','t');h.append(el('b',b[0].length>9?'lg':'',b[0]),el('span','',b[1]));r.append(h);if(d.length)r.append(cell(d,'deal','거래'));else r.append(cell(p,'sell'),cell(z,'buy'));r.onclick=()=>{open=[s,b[0],b[1]];sheet()};return r}));
-  if(L.length)$('rows').prepend(el('p','',(min<0?'오늘 전체':wi[0])+' · '+L.length.toLocaleString()+'종목'+(min<0&&view=='호가'?' · 1시간 지난 호가는 흐리게':'')));if(L.length)$('rows').firstChild.id='cnt';if(!L.length)$('rows').append(el('p','none',!meta?'자료를 기다리는 중':view=='거래'?'오늘 거래 없음':min<0?'오늘 호가 없음':wi[0]+' 호가 없음'));$('rows').scrollTop=y;
+// ---- 받은 묶음 → 종목. 원래 모양: [이름,만기,정렬,만기칸,민평,팔자,사자,거래,발행], 호가: [가격,레벨,이름들,수량,분,표시,확인,글 번호들] ----
+const hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),mid=()=>{const d=new Date();d.setHours(0,0,0,0);return +d},now=()=>Math.floor((Date.now()-mid())/6e4),ago=t=>{const m=now()-t;return m<0?hm(t):m<1?'방금':m<60?m+'분 전':hm(t)},qty=q=>q?(/^\d+$/.test(q)?(+q).toLocaleString()+'억':q):'';
+const who=w=>{const a=w.split(', ');return a[0]+(a.length>1?' 외 '+(a.length-1)+'명':'')},newest=a=>a.reduce((x,y)=>!x||y[4]>x[4]?y:x,null);
+let B=[];
+function build(){B=[];for(const s in S)for(const x of S[s]){const d=new Date(x[2]),k=K[+s.slice(1)];B.push({k,n:x[0],m:x[1],e:x[2],ym:d.getUTCFullYear()*12+d.getUTCMonth(),mp:x[4],sell:x[5].concat(x[8]),buy:x[6],deal:x[7],id:[k,x[0],x[1]].join('|')})}
+  for(const b of B){const a=newest(b.sell),z=newest(b.buy),d=newest(b.deal);b.a=a;b.z=z;b.d=d;b.at=Math.max(...[a,z,d].map(q=>q?q[4]:-1));b.sig=b.id+JSON.stringify([a,z,d]);b.hay=[b.k,b.n,b.m,...[...b.sell,...b.buy,...b.deal].map(q=>q[2])].join(' ').toLowerCase()}}
+
+// ---- 고른 것 ----
+const D0=new Date(),CUR=D0.getFullYear()*12+D0.getMonth(),FAR=CUR+720,inR=(b,r)=>(r.a==null||b.ym>=r.a)&&(r.b==null||b.ym<=r.b),ymS=v=>v==null?'':String(Math.floor(v/12)).slice(2)+'.'+(v%12+1),rs=r=>r.a==null&&r.b==null?'':ymS(r.a)+'~'+ymS(r.b);
+const load=(k,d)=>{try{return JSON.parse(get(k))??d}catch(e){return d}},m0=load('kp-my',null),my={k:new Set(m0?.k||[]),r:{a:m0?.a??null,b:m0?.b??null},s:m0?.s||'모두'},star=new Set(load('kp-star',[])),sec=new Set(load('kp-sec',[]).filter(k=>K.includes(k)));
+const saveMy=()=>put('kp-my',JSON.stringify({k:[...my.k],a:my.r.a,b:my.r.b,s:my.s}));
+let tab='내 조건',all={a:null,b:null},tags=[],shown=null,first=!m0,looked=false,seen=+get('kp-seen')||0;
+const mine=b=>star.has(b.id)||(!my.k.size||my.k.has(b.k))&&inR(b,my.r)&&(my.s=='모두'||(my.s=='팔자'?b.a:b.z)),mineAll=()=>B.filter(b=>(b.a||b.z)&&mine(b)).sort((x,y)=>y.at-x.at||x.e-y.e);
+
+// ---- 행 ----
+const cls=q=>/^[\d.]+$/.test(q[0])?'':' x2',flag=q=>q[5]&&q[5]!='정리'?el('i','iss',q[5]):null,name=(b,n)=>{const e=el('b',b.n.length>n?'lg':'');if(star.has(b.id))e.append(el('i','st','★'));e.append(b.n);return e};
+function row(b,base){ // 내 조건: 가장 최근 호가. 거래가 호가보다 나중이면 거래를 보여준다
+  const r=el('button','r'),n=el('span'),p=el('span','p'),only=my.s!='모두'&&!star.has(b.id)?my.s:null,done=b.d&&b.d[4]>=Math.max(b.a?.[4]??-1,b.z?.[4]??-1);
+  n.append(name(b,12),el('small','',[b.m,ago(b.at)].filter(Boolean).join(' · ')));
+  const one=(q,s,c,two)=>{const e=el('span'),v=el('span',c),f=flag(q);if(f)v.append(f);v.append(el('strong',cls(q),q[0]));if(!two&&q[1])v.append(el('em','',q[1]));if(q[6])v.append(el('em','chk','확인'));e.append(v,el('small','',s+' '+who(q[2])));return e};
+  if(done)p.append(one(b.d,'거래','deal'));else{const l=[];if(b.a&&only!='사자')l.push([b.a,'팔자','sell']);if(b.z&&only!='팔자')l.push([b.z,'사자','buy']);p.append(...l.map(x=>one(...x,l.length>1)))}
+  if(b.at>=base)r.classList.add('new');else if(b.at<now()-60)r.classList.add('old');r.append(n,p);r.onclick=()=>detail(b.id);return r;
 }
-function sheet(){
-  const b=open&&(S[open[0]]||[]).find(b=>b[0]==open[1]&&b[1]==open[2]),s=$('sheet'),y=s.scrollTop;s.hidden=$('dim').hidden=!b;if(!b){open=null;return}const x=el('button','x','닫기');x.onclick=()=>{open=null;sheet()};
-  s.replaceChildren(el('h2','',b[0]),el('p','m',[K[+open[0].slice(1)],b[1]&&'만기 '+b[1],b[4]!=null&&'민평 '+b[4].toFixed(3)].filter(Boolean).join(' · ')));
-  for(const [t,a,c] of [['거래',b[7],'deal'],['발행',b[8],'sell'],['팔자',b[5],'sell'],['사자',b[6],'buy']]){if(!a.length&&/거래|발행/.test(t))continue;s.append(el('h3',c,t));if(!a.length)s.append(el('p','m','대치 없음'));for(const q of a){const l=el('div','l');l.append(el('b',c,q[0]),el('span',c,q[1]),el('span','',[q[2],qty(q[3]),q[5],q[6]?'확인 필요':''].filter(Boolean).join(' · ')),el('i','',q[5]=='정리'?'':hm(q[4])));s.append(l)}}
-  // 원문: 같은 글을 여럿이 보냈으면 한 번만. 누르면 '이름(시간) : 원문'을 한 줄로 복사
-  const T=new Map();for(const i of new Set(b.slice(5).flat().flatMap(q=>q[7]||[]))){const m=X['c'+Math.floor(i/200)]?.[i];if(m){const k=m[2].replace(/\s+/g,' ');(T.get(k)||T.set(k,[]).get(k)).push([i,...m])}}
-  if(T.size)s.append(el('h3','','원문'),el('p','m','누르면 복사됩니다'));for(const v of [...T.values()].map(v=>v.sort((a,c)=>c[0]-a[0])).sort((a,c)=>c[0][0]-a[0][0])){const p=el('button','raw');p.append(el('small','',v.map(q=>q[1]+' '+hm(q[2])).join(' · ')),el('span','',v[0][3]));p.onclick=()=>copy(v[0][1]+'('+hm(v[0][2])+') : '+v[0][3]);s.append(p)}
-  s.append(x);s.scrollTop=y;
+function cell(q,c,deal){if(!q)return el('span','no','대치 없음');const e=el('span',(deal?'w ':'')+(q[4]<now()-60?'od':'')),f=flag(q);if(f)e.append(f);e.append(el('strong',c+cls(q),(deal?'거래 ':'')+q[0]));if(q[1])e.append(el('em',c,q[1]));if(q[6])e.append(el('em','chk','확인'));e.append(el('small','',who(q[2])+' '+(q[5]=='정리'?'정리 글':hm(q[4]))));return e}
+function row3(b,min,deal){ // 전체·거래: 1시간 안의 좋은 가격이 먼저
+  const r=el('button','r3'),n=el('span'),hot=now()-60,f=a=>a.filter(q=>q[4]>=min).sort((x,y)=>(x[4]<hot)-(y[4]<hot))[0],d=b.deal.find(q=>q[4]>=min);n.append(name(b,9),el('small','',[b.m,sec.size!=1&&b.k].filter(Boolean).join(' · ')));r.append(n);
+  if(deal){const od=d[4]<hot?'od':'',p=el('span',od),w=el('span',od+' wh',who(d[2]));p.append(el('strong','deal'+cls(d),d[0]));if(d[1])p.append(el('em','deal',d[1]));p.append(el('small','',qty(d[3])||'수량 없음'));w.append(el('small','',d[5]=='정리'?'정리 글':hm(d[4])));r.append(p,w)}
+  else if(d)r.append(cell(d,'deal',1));else r.append(cell(f(b.sell),'sell'),cell(f(b.buy),'buy'));r.onclick=()=>detail(b.id);return r;
 }
-let off2;async function copy(t){t=t.replace(/\s+/g,' ').trim();let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=el('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,t.length);ok=document.execCommand('copy');a.remove()}$('toast').textContent=ok?'복사됨: '+t:'복사하지 못했습니다';$('toast').hidden=false;clearTimeout(off2);off2=setTimeout(()=>$('toast').hidden=true,1800)}
-const seg=(id,a,g,f)=>$(id).replaceChildren(...a.map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==g());b.onclick=()=>{f(k);draw();$('rows').scrollTop=0;$('kinds').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'})};return b}));
-function draw(){seg('kinds',['전체',...K],()=>kind,v=>{kind=v;put('kp-kind',v)});seg('nav',['호가','거래'],()=>view,v=>view=v);rows()}
-$('dim').onclick=()=>{open=null;sheet()};$('q').oninput=rows;$('ten').append(...TEN.map(t=>new Option(t)));$('ten').onchange=rows;$('win').append(...WIN.map(x=>new Option(x[0])));$('win').selectedIndex=Math.max(0,WIN.findIndex(x=>x[1]==get('kp-win')));$('win').onchange=()=>{put('kp-win',WIN[$('win').selectedIndex][1]);rows();$('rows').scrollTop=0};
-const th=t=>{document.documentElement.dataset.theme=t;put('kp-theme',t)};$('theme').onclick=()=>th(document.documentElement.dataset.theme=='dark'?'light':'dark');th(get('kp-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));if(['전체',...K].includes(get('kp-kind')))kind=get('kp-kind');
-document.addEventListener('visibilitychange',()=>{if(document.hidden){es?.close();es=null;clearTimeout(again)}else if($('lock').hidden)listen()});addEventListener('online',()=>$('lock').hidden&&listen());
-draw();setInterval(tell,1000);setInterval(()=>!document.hidden&&rows(),60000);
+// 검색: 만기끼리, 섹터끼리, 이름끼리는 하나만 맞아도 나오고 서로 다른 것끼리는 모두 맞아야 한다
+const kindOf=w=>/^\d{2}[.\/]\d{1,2}([.\/]\d{1,2})?$/.test(w)?'만기':K.some(k=>k.toLowerCase()==w)?'섹터':'이름',hit=(b,w)=>{const k=kindOf(w);return k=='만기'?(b.m+'.').startsWith(w.replace(/\//g,'.')+'.'):k=='섹터'?b.k.toLowerCase()==w:w.split(/\s+/).every(x=>b.hay.includes(x))},words=()=>[...tags,$('q').value.trim().toLowerCase()].filter(Boolean);
+function pick(){const gs={};for(const x of words())(gs[kindOf(x)]??=[]).push(x);return B.filter(b=>(!sec.size||sec.has(b.k))&&inR(b,all)&&Object.values(gs).every(a=>a.some(x=>hit(b,x))))}
+// 3개월 구간 → 섹터 → 만기순. 섹터가 달라도 같은 구간이면 한데 모으고, 그 아래에 줄을 한 번 긋는다(1~3월 만기 종목들, 그 아래 27.3)
+function group(a,min,deal){
+  if(!a.length)return [];const h=el('div','g'),o=[h],qn=b=>b.ym>FAR?1e6:Math.floor(b.ym/3),g=new Map();h.append(el('span','sb','종목'),...deal?[el('span','deal','거래'),el('span','sb','낸 사람')]:[el('span','sell','팔자'),el('span','buy','사자')]);
+  a.sort((x,y)=>qn(x)-qn(y)||K.indexOf(x.k)-K.indexOf(y.k)||x.e-y.e||(x.n<y.n?-1:1));for(const b of a){const q=qn(b);(g.get(q)||g.set(q,[]).get(q)).push(b)}
+  for(const [q,y] of g){const w=el('section'),l=el('div','ql',q==1e6?'만기 모름':Math.floor(q/4)%100+'.'+(q%4*3+3));l.append(el('small','',y.length));w.append(...y.map(b=>row3(b,min,deal)),l);o.push(w)}return o;
+}
+const names=s=>{const k=K.filter(x=>s.has(x));return k.length>3?k.slice(0,2).join('·')+' 외 '+(k.length-2):k.join('·')},cond=()=>[names(my.k)||'모든 섹터',rs(my.r),my.s=='모두'?'':my.s].filter(Boolean).join(' ');
+function draw(){
+  const L=$('list'),y=L.scrollTop,t=$('ttl');let a;$('fil').hidden=tab=='내 조건';$('win').hidden=tab=='거래';$('mt').textContent=rs(all)||'만기 전체';$('mt').className='fb'+(rs(all)?' on':'');$('pill').hidden=true;
+  if(tab=='내 조건'){
+    const base=seen>mid()?Math.floor((seen-mid())/6e4):1e9;a=mineAll();const n=a.filter(b=>b.at>=base),o=a.filter(b=>b.at<base),was=shown;shown=new Set(a.map(b=>b.sig));if(a.length)looked=true;
+    const R=b=>{const r=row(b,base);if(was?.size&&!was.has(b.sig))r.classList.add('pop');return r};L.replaceChildren(...n.length?[el('p','sec n','지난번 본 뒤 새로 나온 호가 '+n.length),...n.map(R)]:[],...o.length?[el('p','sec',base==1e9?'오늘 나온 호가 '+o.length+' · 최신순':n.length?'그 전에 나온 호가':'새로 나온 호가 없음'),...o.map(R)]:[]);
+    t.replaceChildren(el('span','',cond()),el('small','','바꾸기'));t.onclick=edit;
+  }else{
+    shown=null;const w=words().length?0:WN[$('win').selectedIndex][1],min=tab=='전체'&&w?now()-w:-1;a=pick().filter(b=>tab=='거래'?b.deal.length:[...b.sell,...b.buy,...b.deal].some(q=>q[4]>=min));L.replaceChildren(...group(a,min,tab=='거래')); // 검색과 거래는 언제나 오늘 전체
+    t.replaceChildren(el('span','',(names(sec)?names(sec)+(tab=='거래'?' 거래':''):tab=='거래'?'오늘 거래':'전체 호가')+' '+a.length.toLocaleString()+'종목'));t.onclick=null;
+  }
+  if(!a.length)L.replaceChildren(el('p','none',!meta?'자료를 기다리는 중':!B.length?'오늘 자료가 아직 없습니다':'맞는 '+(tab=='거래'?'거래':'호가')+'가 없습니다'));L.scrollTop=y;
+}
+// 새 자료가 왔을 때. 내 조건에서 아래를 읽는 중이면 목록을 움직이지 않고 위에 알린다
+function show(){
+  tell();if(!dirty)return;dirty=false;build();if(first&&B.length){first=false;edit();return}if(open){detail(open);return}if(!$('sh').hidden)return;
+  if(tab=='내 조건'&&$('list').scrollTop>30&&shown){const n=mineAll().filter(b=>!shown.has(b.sig)).length;if(n){$('pill').textContent='새 호가 '+n+'개 ↑';$('pill').hidden=false}return}draw();
+}
+$('pill').onclick=()=>{$('list').scrollTop=0;draw()};$('list').addEventListener('scroll',()=>{if(!$('pill').hidden&&$('list').scrollTop<5)draw()},{passive:true});
+
+// ---- 아래에서 올라오는 창 ----
+const chip=(t,on,go)=>{const b=el('button','chip',t);b.setAttribute('aria-pressed',on);b.onclick=go;return b};
+// 섹터는 여러 개를 함께 고를 수 있다. 다시 누르면 빠지고, 전체를 누르면 모두 풀린다
+function bar(){$('bar').replaceChildren(...['전체',...K].map(k=>chip(k,k=='전체'?!sec.size:sec.has(k),()=>{if(k=='전체')sec.clear();else if(!sec.delete(k))sec.add(k);put('kp-sec',JSON.stringify([...sec]));const x=$('bar').scrollLeft;bar();$('bar').scrollLeft=x;draw();$('list').scrollTop=0})))}
+function sheet(...x){const s=$('sh'),y=s.hidden?0:s.scrollTop;s.replaceChildren(...x);s.hidden=$('dim').hidden=false;s.scrollTop=y}const shut=()=>{open=null;$('sh').hidden=$('dim').hidden=true;draw()};
+const head=(t,p,...x)=>{const h=el('div','hd'),d=el('div');d.append(el('h2','',t),el('p','',p));h.append(d,...x);return h},goBtn=(t,c)=>{const g=el('button',c,t);g.onclick=()=>{const o=open;shut();if(!o)$('list').scrollTop=0};return g};
+// 만기 언제 ~ 언제. 빠른 버튼은 아래 두 칸을 대신 채워 준다
+function range(r,redo){
+  const w=el('div','wr rq'),g=el('div','rg');w.append(...[['전체',null,null],['1년 이내',null,CUR+12],['1~2년',CUR+12,CUR+24],['2~3년',CUR+24,CUR+36],['3년 이상',CUR+36,null]].map(([t,a,b])=>chip(t,r.a===a&&r.b===b,()=>{r.a=a;r.b=b;redo()})));
+  const end=(k,none,m0,nm)=>{const s=el('span'),y=el('select'),m=el('select'),v=r[k],y0=Math.floor(CUR/12);y.setAttribute('aria-label',nm+' 연도');m.setAttribute('aria-label',nm+' 월');y.append(new Option(none,''));for(let i=y0;i<=y0+30;i++)y.append(new Option(i%100+'년',i));for(let i=0;i<12;i++)m.append(new Option(i+1+'월',i));y.value=v==null?'':Math.max(y0,Math.floor(v/12));m.value=v==null?m0:v%12;m.disabled=v==null;
+    y.onchange=m.onchange=()=>{r[k]=y.value?y.value*12+ +m.value:null;if(r.a!=null&&r.b!=null&&r.a>r.b)r[k=='a'?'b':'a']=r[k];redo()};s.append(y,m);return s};
+  g.append(end('a','처음',0,'시작'),el('i','','~'),end('b','끝',11,'끝'));return [w,g];
+}
+function mat(){sheet(head('만기','언제부터 언제까지 볼지 고릅니다'),...range(all,mat),goBtn(pick().length.toLocaleString()+'종목 보기','go'))}
+function edit(){
+  saveMy();const w=(a,f)=>{const d=el('div','wr');d.append(...a.map(f));return d};
+  sheet(head('내 조건','한 번 골라 두면 열 때마다 이것만 나옵니다'),el('p','lab','섹터 (안 고르면 모두)'),w(K,k=>chip(k,my.k.has(k),()=>{my.k.delete(k)||my.k.add(k);edit()})),el('p','lab','만기'),...range(my.r,edit),el('p','lab','보는 쪽'),w(['모두','팔자','사자'],s=>chip(s,my.s==s,()=>{my.s=s;edit()})),goBtn(mineAll().length.toLocaleString()+'종목 보기','go'));
+}
+function detail(id){ // 호가마다 바로 밑에 그 원문
+  const b=B.find(b=>b.id==id);if(!b){shut();return}open=id;const on=star.has(id),s=el('button','star'+(on?' on':''),on?'★ 내 종목':'☆ 내 종목');s.onclick=()=>{on?star.delete(id):star.add(id);put('kp-star',JSON.stringify([...star]));detail(id)};
+  const card=(q,t,c)=>{const x=el('div','q'),a=el('div','a');a.append(el('em',c,t),el('strong',c,q[0]));if(q[1])a.append(el('em',c,q[1]));a.append(el('span','',[q[2],qty(q[3]),q[5],q[6]?'확인 필요':'',q[5]=='정리'?'':hm(q[4])].filter(Boolean).join(' · ')));x.append(a);
+    const T=new Map();for(const i of [...q[7]||[]].sort((x,y)=>y-x)){const m=X['c'+Math.floor(i/200)]?.[i];if(m&&!T.has(m[2]))T.set(m[2],m)}
+    for(const [v,m] of T){const long=v.length>160||v.split('\n').length>4,k=id+v,p=el('button','t'+(long&&!wide.has(k)?' cut':''));p.append(el('span','',v),el('i','','복사'));p.onclick=()=>copy(m[0]+'('+hm(m[1])+') : '+v);x.append(p);if(long&&!wide.has(k)){const o=el('button','mo','원문 전체 보기');o.onclick=()=>{wide.add(k);detail(id)};x.append(o)}}return x};
+  sheet(head(b.n,[b.k,b.m&&'만기 '+b.m,b.mp!=null&&'민평 '+b.mp.toFixed(3)].filter(Boolean).join(' · '),s),...b.deal.map(q=>card(q,'거래','deal')),...b.sell.map(q=>card(q,'팔자','sell')),...b.buy.map(q=>card(q,'사자','buy')),goBtn('닫기','go g2'));
+}
+const wide=new Set();let off2;async function copy(t){t=t.replace(/\s+/g,' ').trim();let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=el('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,t.length);ok=document.execCommand('copy');a.remove()}$('to').textContent=ok?'복사됨: '+t:'복사하지 못했습니다';$('to').hidden=false;clearTimeout(off2);off2=setTimeout(()=>$('to').hidden=true,1800)}
+
+// ---- 누르는 곳 ----
+function tagsUp(){$('tags').replaceChildren(...tags.map(w=>{const b=el('button','',w+' ×');b.setAttribute('aria-label',w+' 지우기');b.onclick=()=>{tags=tags.filter(x=>x!=w);tagsUp()};return b}));$('tags').hidden=!tags.length;$('q').placeholder=tags.length?'더 쓰고 Enter':'종목·만기 (28/10)';draw();$('list').scrollTop=0}
+const tabs=()=>$('nav').replaceChildren(...['내 조건','전체','거래'].map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==tab);b.onclick=()=>{tab=k;tabs();draw();$('list').scrollTop=0};return b}));
+$('ff').onsubmit=e=>{e.preventDefault();const w=$('q').value.trim().toLowerCase();if(!w)return;if(!tags.includes(w))tags.push(w);$('q').value='';tagsUp()};$('q').oninput=()=>{draw();$('list').scrollTop=0};$('mt').onclick=mat;$('dim').onclick=shut;addEventListener('keydown',e=>e.key=='Escape'&&!$('sh').hidden&&shut());
+$('win').append(...WN.map(x=>new Option(x[0])));$('win').selectedIndex=Math.max(0,WN.findIndex(x=>x[1]==get('kp-win')));$('win').onchange=()=>{put('kp-win',WN[$('win').selectedIndex][1]);draw();$('list').scrollTop=0};
+const th=t=>{document.documentElement.dataset.theme=t;put('kp-theme',t)};$('th').onclick=()=>th(document.documentElement.dataset.theme=='dark'?'light':'dark');th(get('kp-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));
+// 자판이 올라오면 화면을 그만큼 줄여 검색 칸이 가려지지 않게 한다
+const vv=window.visualViewport;if(vv)vv.addEventListener('resize',()=>{if(Math.abs(vv.scale-1)>.01)return;document.body.style.height=innerHeight-vv.height>120?vv.height+'px':'';scrollTo(0,0)});
+// 화면을 떠날 때 시각을 적어 두고, 돌아오면 그 뒤에 나온 것을 위로 올린다
+const leave=()=>{if(looked){put('kp-seen',Date.now());looked=false}};addEventListener('pagehide',leave);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){leave();es?.close();es=null;clearTimeout(again)}else{seen=+get('kp-seen')||0;if($('sh').hidden)draw();if($('lock').hidden)listen()}});addEventListener('online',()=>$('lock').hidden&&listen());
+tabs();bar();draw();setInterval(tell,1000);setInterval(()=>{if(!document.hidden&&$('sh').hidden&&$('pill').hidden)draw()},60000);
 if(!API||!DB||!cfg[2])note('PC에서 복사한 핸드폰용 주소로 열어 주세요');else if(!get('kp-rt'))lock('이 핸드폰에서 처음 한 번만 로그인합니다');else listen();
 </script></body></html>
