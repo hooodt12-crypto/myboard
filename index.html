@@ -23,15 +23,16 @@ nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);
 #lock{position:absolute;inset:0;background:var(--card);z-index:5;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px}#lock h2{font-size:26px}#lock p{color:var(--sub);font-size:14.5px;margin-bottom:10px}#lock input{background:var(--up);border-radius:12px;padding:15px;font-size:17px}#lock button:disabled{opacity:.5}#lock button{background:var(--ink);color:var(--card);border-radius:12px;padding:15px;text-align:center;font-weight:bold}
 #dot{background:var(--sub)}#dot.on{background:var(--ok)}#dot.bad{background:var(--sell)}#theme{padding:4px 0 4px 8px;font-size:17px}#fake{text-align:center;font-size:13px;color:var(--sub);padding:0 0 8px}.iss{font-style:normal;font-size:12px;font-weight:bold;color:var(--ok);border:1px solid;border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:2px}.c .x2{font-size:15.5px}.c .chk{color:#d08a00}.l{grid-template-columns:minmax(62px,auto) minmax(56px,auto) 1fr auto}.l>span:nth-child(3){min-width:0;overflow-wrap:anywhere}
 @media(min-width:700px){#phone{max-width:440px}}
+#find select{padding:0 6px;font-size:14.5px}#cnt{padding:7px 16px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}.r{content-visibility:auto;contain-intrinsic-size:auto 85px}.old{opacity:.6}
 </style></head><body>
 <div id="phone"><header><b>K-Bond</b><i id="dot"></i><span id="ago">연결 중</span><button id="theme" aria-label="밝기 바꾸기">◐</button></header><p id="off" role="status" hidden></p><p id="fake" hidden>시험용 가짜 자료입니다</p>
-<div id="kinds"></div><div id="find"><input id="q" type="search" placeholder="종목·만기·이름" aria-label="검색"><select id="ten" aria-label="만기"></select></div><div id="rows"></div><nav id="nav"></nav>
+<div id="kinds"></div><div id="find"><input id="q" type="search" placeholder="검색" aria-label="종목·만기·이름 검색"><select id="win" aria-label="표시 시간"></select><select id="ten" aria-label="만기"></select></div><div id="rows"></div><nav id="nav"></nav>
 <div id="dim" hidden></div><div id="sheet" role="dialog" aria-label="종목 자세히" hidden></div>
 <form id="lock" hidden><h2>K-Bond</h2><p id="why"></p><input id="mail" type="email" autocomplete="username" placeholder="이메일" aria-label="이메일"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><button id="in">열기</button></form></div>
 <script>
 // 이 파일에는 호가도, 설정값도, 비밀번호도 없다. 접속 정보와 열쇠는 주소의 # 뒤에 있고 서버로 전송되지 않는다.
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-const K=['국고','통안','특은','시은','공사','카드','캐피탈','회사채','CP/전단','예담','CD'],TEN=['전체 만기','~3개월','~6개월','~1년','~2년','2년~'],HOUR=60;
+const K=['국고','통안','특은','시은','공사','카드','캐피탈','회사채','CP/전단','예담','CD'],TEN=['전체 만기','~3개월','~6개월','~1년','~2년','2년~'],WIN=[['오늘 전체',0],['최근 1시간',60],['최근 30분',30],['최근 10분',10]];
 const cfg=location.hash.slice(1).split('~'),API=cfg[0],DB=/^[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(cfg[1])?'https://'+cfg[1]:'',U8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 let kind='전체',view='호가',open=null,S={},meta=null,es=null,tok='',till=0,again=0;
 
@@ -68,14 +69,14 @@ $('lock').onsubmit=async e=>{e.preventDefault();$('in').disabled=true;try{const 
 // ---- 화면. 한 종목: [이름,만기,정렬,만기칸,민평,팔자,사자,거래,발행], 호가: [가격,레벨,이름들,수량,분,표시,확인] ----
 const hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),now=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()},qty=q=>q?(/^\d+$/.test(q)?(+q).toLocaleString()+'억':q):'';
 const who=w=>{const a=w.split(', ');return a[0]+(a.length>1?' 외 '+(a.length-1)+'명':'')};
-function cell(a,c,tag){if(!a.length)return el('span','c no','대치 없음');const q=a[0],e=el('span','c'+(tag?' w':''));if(tag||q[5])e.append(el('i',tag?'tag':'iss',q[5]&&!tag?q[5]:tag));e.append(el('strong',c+(/^[\d.]+$/.test(q[0])?'':' x2'),q[0]));if(q[1])e.append(el('em',c,q[1]));if(q[6])e.append(el('em','chk','확인'));e.append(el('small','',[who(q[2]),qty(q[3]),q[5]=='정리'?'정리 글':hm(q[4])].filter(Boolean).join(' · ')));return e}
+function cell(a,c,tag){if(!a.length)return el('span','c no','대치 없음');const q=a[0],e=el('span','c'+(tag?' w':'')+(!tag&&q[4]<now()-60?' old':''));if(tag||q[5])e.append(el('i',tag?'tag':'iss',q[5]&&!tag?q[5]:tag));e.append(el('strong',c+(/^[\d.]+$/.test(q[0])?'':' x2'),q[0]));if(q[1])e.append(el('em',c,q[1]));if(q[6])e.append(el('em','chk','확인'));e.append(el('small','',[who(q[2]),qty(q[3]),q[5]=='정리'?'정리 글':hm(q[4])].filter(Boolean).join(' · ')));return e}
 function rows(){
-  const w=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),t=$('ten').selectedIndex,min=w.length||view=='거래'?-1:now()-HOUR,L=[]; // 평소에는 최근 1시간, 검색하면 오늘 전체
-  for(const s in S){const k=K[+s.slice(1)];if(kind!='전체'&&k!=kind)continue;for(const b of S[s]){if(t&&b[3]!=t)continue;const f=a=>a.filter(q=>q[4]>=min),p=f(b[5]),z=f(b[6]),d=f(b[7]),v=f(b[8]);if(view=='거래'?!d.length:!(p.length+z.length+d.length+v.length))continue;
+  const hot=now()-60,w=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),t=$('ten').selectedIndex,wi=WIN[$('win').selectedIndex],min=w.length||view=='거래'||!wi[1]?-1:now()-wi[1],L=[]; // 검색과 거래는 언제나 오늘 전체
+  for(const s in S){const k=K[+s.slice(1)];if(kind!='전체'&&k!=kind)continue;for(const b of S[s]){if(t&&b[3]!=t)continue;const f=a=>a.filter(q=>q[4]>=min),g=a=>f(a).sort((x,y)=>(x[4]<hot)-(y[4]<hot)),p=g(b[5]),z=g(b[6]),d=f(b[7]),v=g(b[8]);if(view=='거래'?!d.length:!(p.length+z.length+d.length+v.length))continue;
     if(w.length){const h=[k,b[0],b[1],...b.slice(5).flat().map(q=>q[2])].join(' ').toLowerCase();if(!w.every(x=>h.includes(x)))continue}L.push([b,s,p.length?p:v,z,d])}}
   L.sort((x,y)=>x[0][2]-y[0][2]||(x[0][0]<y[0][0]?-1:1));const y=$('rows').scrollTop;
-  $('rows').replaceChildren(...L.slice(0,400).map(([b,s,p,z,d])=>{const r=el('button','r'+(d.length&&view=='호가'?' hot':'')),h=el('span','t');h.append(el('b','',b[0]),el('span','',b[1]));r.append(h);if(d.length)r.append(cell(d,'deal','거래'));else r.append(cell(p,'sell'),cell(z,'buy'));r.onclick=()=>{open=[s,b[0],b[1]];sheet()};return r}));
-  if(!L.length)$('rows').append(el('p','none',!meta?'자료를 기다리는 중':view=='거래'?'오늘 거래 없음':w.length?'오늘 호가 없음':'최근 1시간 호가 없음'));$('rows').scrollTop=y;
+  $('rows').replaceChildren(...L.map(([b,s,p,z,d])=>{const r=el('button','r'+(d.length&&view=='호가'?' hot':'')),h=el('span','t');h.append(el('b','',b[0]),el('span','',b[1]));r.append(h);if(d.length)r.append(cell(d,'deal','거래'));else r.append(cell(p,'sell'),cell(z,'buy'));r.onclick=()=>{open=[s,b[0],b[1]];sheet()};return r}));
+  if(L.length)$('rows').prepend(el('p','',(min<0?'오늘 전체':wi[0])+' · '+L.length.toLocaleString()+'종목'+(min<0&&view=='호가'?' · 1시간 지난 호가는 흐리게':'')));if(L.length)$('rows').firstChild.id='cnt';if(!L.length)$('rows').append(el('p','none',!meta?'자료를 기다리는 중':view=='거래'?'오늘 거래 없음':min<0?'오늘 호가 없음':wi[0]+' 호가 없음'));$('rows').scrollTop=y;
 }
 function sheet(){
   const b=open&&(S[open[0]]||[]).find(b=>b[0]==open[1]&&b[1]==open[2]),s=$('sheet'),y=s.scrollTop;s.hidden=$('dim').hidden=!b;if(!b){open=null;return}const x=el('button','x','닫기');x.onclick=()=>{open=null;sheet()};
@@ -85,7 +86,7 @@ function sheet(){
 }
 const seg=(id,a,g,f)=>$(id).replaceChildren(...a.map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==g());b.onclick=()=>{f(k);draw();$('rows').scrollTop=0;$('kinds').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'})};return b}));
 function draw(){seg('kinds',['전체',...K],()=>kind,v=>{kind=v;put('kp-kind',v)});seg('nav',['호가','거래'],()=>view,v=>view=v);rows()}
-$('dim').onclick=()=>{open=null;sheet()};$('q').oninput=rows;$('ten').append(...TEN.map(t=>new Option(t)));$('ten').onchange=rows;
+$('dim').onclick=()=>{open=null;sheet()};$('q').oninput=rows;$('ten').append(...TEN.map(t=>new Option(t)));$('ten').onchange=rows;$('win').append(...WIN.map(x=>new Option(x[0])));$('win').selectedIndex=Math.max(0,WIN.findIndex(x=>x[1]==get('kp-win')));$('win').onchange=()=>{put('kp-win',WIN[$('win').selectedIndex][1]);rows();$('rows').scrollTop=0};
 const th=t=>{document.documentElement.dataset.theme=t;put('kp-theme',t)};$('theme').onclick=()=>th(document.documentElement.dataset.theme=='dark'?'light':'dark');th(get('kp-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));if(['전체',...K].includes(get('kp-kind')))kind=get('kp-kind');
 document.addEventListener('visibilitychange',()=>{if(document.hidden){es?.close();es=null;clearTimeout(again)}else if($('lock').hidden)listen()});addEventListener('online',()=>$('lock').hidden&&listen());
 draw();setInterval(tell,1000);setInterval(()=>!document.hidden&&rows(),60000);
