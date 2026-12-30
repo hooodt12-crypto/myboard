@@ -25,7 +25,7 @@ header{display:flex;align-items:center;gap:6px;padding:max(12px,env(safe-area-in
 #pill{position:absolute;top:62px;left:50%;transform:translateX(-50%);background:var(--buy);color:var(--card);font-weight:700;font-size:14px;border-radius:20px;padding:9px 16px;z-index:3}
 /* 전체·거래: 종목 | 팔자 | 사자 자리 고정 */
 .g,.r3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:0 8px;width:100%;padding:4px 14px;align-items:center;line-height:1.24}.g{position:sticky;top:0;z-index:2;height:25px;background:var(--card);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600}
-.r3{border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 44px}.r3 b{display:block;font-size:14.5px;overflow-wrap:anywhere}.r3 b.lg{font-size:12.5px;letter-spacing:-.03em}.r3 small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r3 strong{font-size:16px;font-weight:600;white-space:nowrap}.r3 .x2{font-size:14px}.r3 em{font-style:normal;font-weight:600;font-size:12px;margin-left:4px;display:inline-block;white-space:nowrap}.r3 .no{font-size:12px;color:var(--sub)}.r3 .w{grid-column:2/4}.wh{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.r3{border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 44px}.r3 b{display:block;font-size:14.5px;overflow-wrap:anywhere}.r3 b.lg{font-size:12.5px;letter-spacing:-.03em}.r3 small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r3 strong{font-size:16px;font-weight:600;white-space:nowrap}.r3 .x2{font-size:14px}.r3 em{font-style:normal;font-weight:600;font-size:12px;margin-left:4px;display:inline-block;white-space:nowrap}.r3 .no{font-size:12px;color:var(--sub)}.dn{font-style:normal;font-weight:700;white-space:nowrap}.r3 .dm{white-space:normal;font-size:11.5px;letter-spacing:-.03em;line-height:1.2}.r3 .w{grid-column:2/4}.wh{font-size:14px;min-width:0;overflow-wrap:anywhere}
 /* 3개월 줄: 묶음 아래에 붙고, 묶음이 길면 화면 아래에 걸려 있어 지금 어디쯤인지 보인다 */
 .ql{position:sticky;bottom:0;z-index:1;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:3px 14px;font-size:13.5px;font-weight:700}.ql::after{content:"";flex:1;height:2px;background:var(--sub);opacity:.5;border-radius:1px}.ql small{color:var(--sub);font-size:12px;font-weight:600;margin-left:-4px}
 /* 아래: 엄지로 누르는 곳 */
@@ -239,6 +239,8 @@ const mine=b=>star.has(b.id)||(!my.k.size||my.k.has(b.k))&&inR(b,my.r)&&(my.s=='
 
 // ---- 행 ----
 const dv=q=>q[9]||(/^\d[\d.]*\//.test(q[8])?q[8]:q[0]); // 세트는 두 금리로 적는다(3.515/52)
+// 거래와 함께 또는 그 뒤에 나온 호가만 남긴다. 원문 번호가 없으면 시각으로 본다
+const aft=(l,q)=>{const n=z=>z[7]||[],i=Math.max(-1,...n(q));return l.filter(z=>z[5]!='마감'&&z[5]!='지난'&&(n(z).length&&i>=0?n(z).some(x=>x>=i):z[4]>q[4]))},noq=(s,c)=>{const e=el('span',c);e.append(el('small','','거래 뒤 '+s+' 없음'));return e},dtag=q=>el('i','deal dn',/^거래|없음/.test(q[0])?'거래됨':'거래 '+dv(q));
 const cls=q=>/^[\d.]+$/.test(q[0])?'':' x2',flag=q=>q[5]&&q[5]!='정리'?el('i','iss',q[5]):null,name=(b,n)=>{const e=el('b',b.n.length>n?'lg':'');if(star.has(b.id))e.append(el('i','st','★'));e.append(b.n);return e};
 function row(b,base){ // 내 조건: 가장 최근 호가. 거래가 호가보다 나중이면 거래를 보여준다
   const r=el('button','r'),n=el('span'),p=el('span','p'),only=my.s!='모두'&&!star.has(b.id)?my.s:null,done=b.d&&b.d[4]>=Math.max(b.a?.[4]??-1,b.z?.[4]??-1);
@@ -253,7 +255,7 @@ function cell(q,c,deal,gap=null){if(!q)return el('span','no','대치 없음');co
 function row3(b,min,deal){ // 전체·거래: 1시간 안의 좋은 가격이 먼저
   const r=el('button','r3'),n=el('span'),hot=now()-60,f=a=>a.filter(q=>q[4]>=min).sort((x,y)=>(x[4]<hot)-(y[4]<hot))[0],d=b.deal.find(q=>q[4]>=min);n.append(name(b,9),el('small','',[b.m,sec.size!=1&&b.k].filter(Boolean).join(' · ')));r.append(n);
   if(deal){const od=d[4]<hot?'od':'',p=el('span',od),w=el('span',od+' wh',who(d[2]));p.append(el('strong','deal'+cls(d),dv(d)));if(d[1])p.append(el('em','deal',d[1]));p.append(el('small','',qty(d[3])||'수량 없음'));w.append(el('small','',d[5]=='정리'?'정리 글':hm(d[4])));r.append(p,w)}
-  else if(d){r.classList.add('dl');r.append(cell(d,'deal',1))}else{const a=f(b.sell),z=f(b.buy);r.append(cell(a,'sell'),cell(z,'buy',0,gapOf(a,z)))}r.onclick=()=>detail(b.id);return r;
+  else if(d){r.classList.add('dl');const a=f(aft(b.sell,d)),z=f(aft(b.buy,d));if(a||z){const m=el('small','dm',b.m?b.m+' ':'');m.append(dtag(d));n.lastChild.replaceWith(m);r.append(a?cell(a,'sell'):noq('팔자','no'),z?cell(z,'buy',0,gapOf(a,z)):noq('사자','no'))}else r.append(cell(d,'deal',1))}else{const a=f(b.sell),z=f(b.buy);r.append(cell(a,'sell'),cell(z,'buy',0,gapOf(a,z)))}r.onclick=()=>detail(b.id);return r;
 }
 // 검색: 만기끼리, 섹터끼리, 이름끼리는 하나만 맞아도 나오고 서로 다른 것끼리는 모두 맞아야 한다
 const kindOf=w=>/^\d{2}[.\/]\d{1,2}([.\/]\d{1,2})?$/.test(w)?'만기':K.some(k=>k.toLowerCase()==w)?'섹터':'이름',hit=(b,w)=>{const k=kindOf(w);return k=='만기'?(b.m+'.').startsWith(w.replace(/\//g,'.')+'.'):k=='섹터'?b.k.toLowerCase()==w:w.split(/\s+/).every(x=>b.hay.includes(x))},words=()=>[...tags,$('q').value.trim().toLowerCase()].filter(Boolean);
@@ -336,7 +338,7 @@ const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
     else{const f=a=>a.filter(q=>q[4]>=min||bidOn(q)).map(q=>[q,q[4]<hot&&!bidOn(q)]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
       l=l.map(b=>({b,a:f(b.pure),i:f(b.iss),z:f(b.buy),d:f(b.deal),hot})).filter(r=>r.a.length||r.i.length||r.z.length||r.d.length);
       for(const r of l){r.done=r.d.some(q=>q[4]>=hot);if(!r.d.length)r.d=r.b.deal}
-      key=r=>{if(p.s==SO[0])return r.b.e;if(p.s==SO[4])return r.d.length?-Math.max(...r.d.map(q=>q[4])):0;if(p.s==SO[3])return -Math.max(...[...r.a,...r.i,...r.z,...r.d].map(q=>q[4]));const S=p.s==SO[1],q=S?r.a[0]||r.i[0]:r.z[0];if(!q||shut(q)&&!r.i.includes(q)||past(q))return 1e9;const v=/^C[PD]|예담/.test(r.b.k)?(isNum(q)?+q[0]:null):spOf(q);return v==null?1e8:(q[6]?1e6:0)+(S?-v:v)}}
+      key=r=>{if(p.s==SO[0])return r.b.e;if(p.s==SO[4])return r.d.length?-Math.max(...r.d.map(q=>q[4])):0;if(p.s==SO[3])return -Math.max(...[...r.a,...r.i,...r.z,...r.d].map(q=>q[4]));const S=p.s==SO[1],q=r.done&&after(r)[S?0:1][0]||(S?r.a[0]||r.i[0]:r.z[0]);if(!q||shut(q)&&!r.i.includes(q)||past(q))return 1e9;const v=/^C[PD]|예담/.test(r.b.k)?(isNum(q)?+q[0]:null):spOf(q);return v==null?1e8:(q[6]?1e6:0)+(S?-v:v)}}
     return l.map(r=>[key(r),r]).sort((x,y)=>x[0]-y[0]||x[1].b.e-y[1].b.e||(x[1].b.n<y[1].b.n?-1:1)).map(x=>x[1]);
   }
   const val=(q,c)=>{const f=document.createDocumentFragment();f.append(el('strong',c+(isNum(q)?'':' w'),dv(q)));if(q[1]&&!/^[↑↓]/.test(q[1]))f.append(el('em',c,q[1]));if(q[6])f.append(el('em','chk','확인'));return f},tag=q=>el('i','iss'+(shut(q)?' z':''),q[5]);
@@ -347,9 +349,10 @@ const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
     if(mvOf(q))m.append(el('i','mv',mvOf(q)));m.append(past(q)?'지난 사자 · '+hm(q[4]):(pub&&/^잔량/.test(q[8])?q[8]+' · ':pub&&isBid(q)&&q[3]?qty(q[3])+' · ':'')+(gap!=null?q[2].split(', ')[0]:who(q[2]))+' · '+hm(q[4]));e.append(m);return e;
   }
   const set=q=>q[8]?[el('i','dgt','세트')]:[];
-  // 거래된 종목은 거래만 크게. 그 뒤에 나온 호가는 아래에 작게 적는다
-  function done(r){const a=r.d.filter(q=>q[4]>=r.hot),q=a[0],i=Math.max(-1,...ids(q)),after=z=>ids(z).length&&i>=0?ids(z).some(x=>x>=i):z[4]>q[4],e=el('span','c two'),m=el('small'),nx=[['팔자',r.a],['사자',r.z]].map(([s,l])=>{const z=l.find(z=>z[4]>=r.hot&&!shut(z)&&!past(z)&&after(z));return z&&(/관심$/.test(z[0])?z[0]:s+' '+dv(z))}).filter(Boolean);
-    e.append(el('i','tag','거래'),val(q,'deal'),(m.append(...set(q),(q[5]=='정리'?'거래내역 ':'')+hm(q[4])+(a.length>1?' 외 '+(a.length-1)+'건':'')+(nx.length?' · 이후 '+nx.join(', '):'')),m));return e}
+  // 거래 뒤에 나온 호가가 없으면 거래만 크게
+  function done(r){const a=r.d.filter(q=>q[4]>=r.hot),q=a[0],e=el('span','c two'),m=el('small');
+    e.append(el('i','tag','거래'),val(q,'deal'),(m.append(...set(q),(q[5]=='정리'?'거래내역 ':'')+hm(q[4])+(a.length>1?' 외 '+(a.length-1)+'건':'')),m));return e}
+  const after=r=>[r.a,r.z].map(l=>aft(l.filter(q=>q[4]>=r.hot),r.d.find(q=>q[4]>=r.hot)));
   function last(r){const q=r.d[0],e=el('span','c'),m=el('small');e.append(val(q,'deal'));m.append(...set(q),q[5]=='정리'?el('i','dgt','정리'):hm(q[4])+' · ',who(q[2]));e.append(m);return e}
   // 오늘 거래된 금리를 시간순으로. 정리 글은 거래 시각을 몰라 순서에 넣지 않는다
   function path(r){
@@ -361,7 +364,7 @@ const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
     e.append(h);if(m.length)e.append(el('small','',m.join(' · ')));return e}
   // 펼치면 원문. 같은 글을 여럿이 보냈으면 한 번만 보여주고 보낸 사람을 모은다. 원문을 받지 않을 때는 호가를 모두 적는다
   function more(r){
-    const m=el('div','more'),qs=[...(r.a||[]).map(q=>[q,'팔자','sell']),...(r.i||[]).map(q=>[q,'팔자','sell']),...(r.z||[]).map(q=>[q,'사자','buy']),...r.d.map(q=>[q,'거래','deal'])],G=new Map();
+    const m=el('div','more'),qs=[...(r.a||[]).map(q=>[q,'팔자','sell']),...(r.i||[]).map(q=>[q,'팔자','sell']),...(r.z||[]).map(q=>[q,'사자','buy']),...r.d.map(q=>[q,'거래','deal'])],G=new Map();if(r.done){const a=r.d.filter(q=>q[4]>=r.hot),x=el('p');x.append(el('b','deal','거래 '+dv(a[0])),el('small','',(a[0][5]=='정리'?'거래내역 ':'')+hm(a[0][4])+(a.length>1?' 외 '+(a.length-1)+'건':'')));m.append(x)}
     for(const [q] of qs)for(const i of ids(q)){const x=X['c'+Math.floor(i/200)]?.[i];if(!x)continue;const k=x[2].trim().replace(/\s+/g,' ');(G.get(k)||G.set(k,new Map()).get(k)).set(i,x)}
     if(!G.size)for(const [q,s,c] of qs){const p=el('p');p.append(el('b',c,s+' '),dv(q)+' '+q[1],el('small','',[q[2],qty(q[3]),q[5]=='정리'?'':hm(q[4])].filter(Boolean).join(' · ')));m.append(p)}
     for(const v of [...G.values()].map(v=>[...v].sort((x,y)=>y[0]-x[0]).map(x=>x[1])).sort((x,y)=>y[0][1]-x[0][1])){const p=el('p','cp'),h=el('small'),go=x=>copy(x[0]+'('+hm(x[1])+') : '+x[2]);v.forEach((x,i)=>{const b=el('button','',x[0]+' '+hm(x[1]));b.onclick=e=>{e.stopPropagation();go(x)};h.append(i?' · ':'',b)});p.title='누르면 한 줄로 복사';p.onclick=()=>{if(!String(getSelection()))go(v[0])};p.append(h,el('span','src',v[0][2].trim().replace(/\s*\n\s*/g,'\n')));m.append(p)}
@@ -373,7 +376,7 @@ const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
     if(byMat)for(const r of a){const k=quarter(r.b,yr);cnt[k]=(cnt[k]||0)+1}
     for(const [j,r] of a.entries()){
       const b=r.b,e=el('button','row'),n=el('span','n');e.title=b.n;e.dataset.key=b.id;n.append(el('b','',b.n),el('span','',(b.mat?b.m:b.m?(!T&&r.i.length?'만기일 미정':'종목 지정 없음'):b.ten?b.bins[0]||'':'')+(!T&&!r.done&&r.d[0]&&isNum(r.d[0])?' · 거래 '+dv(r.d[0]):'')));e.append(n);
-      if(T)e.append(last(r),path(r));else if(r.done){e.classList.add('dl');e.append(done(r))}else{const x=r.a[0],y=r.z[0];e.append(side(r.a,'sell',r.hot,r.i),side(r.z,'buy',r.hot,[],gapOf(x,y,r.hot)))}
+      if(T)e.append(last(r),path(r));else if(r.done){e.classList.add('dl');const [a,z]=after(r);if(a.length||z.length){n.lastChild.append(' · ',dtag(r.d[0]));e.append(a.length?side(a,'sell',r.hot):noq('팔자','c no'),z.length?side(z,'buy',r.hot,[],gapOf(a[0],z[0],r.hot)):noq('사자','c no'))}else e.append(done(r))}else{const x=r.a[0],y=r.z[0];e.append(side(r.a,'sell',r.hot,r.i),side(r.z,'buy',r.hot,[],gapOf(x,y,r.hot)))}
       e.setAttribute('aria-expanded',p.open==b.id);e.onclick=()=>{p.open=p.open==b.id?null:b.id;fill(p)};f.append(e);if(p.open==b.id)f.append(more(r));
       if(byMat){const k=quarter(b,yr);if(!a[j+1]||quarter(a[j+1].b,yr)!=k){const l=el('div','pl',k);l.append(el('small','',cnt[k]+'종목'));f.append(l)}}}
     const y=p.rows.scrollTop,k=p.rows.contains(document.activeElement)&&document.activeElement.dataset.key;p.rows.replaceChildren(f);p.rows.scrollTop=y;if(k)[...p.rows.children].find(e=>e.dataset.key==k)?.focus({preventScroll:true})}
