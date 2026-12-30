@@ -41,7 +41,7 @@ nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--
 .lab{font-size:13px;color:var(--sub);font-weight:600;margin:16px 0 8px}.wr{display:flex;flex-wrap:wrap;gap:7px}.wr .chip{padding:10px 15px;border-radius:20px}.wr.rq{gap:5px;flex-wrap:nowrap}.wr.rq .chip{padding:9px 0;font-size:13.5px;letter-spacing:-.02em;flex:1 1 auto;text-align:center}.go{width:100%;text-align:center;background:var(--ink);color:var(--card);border-radius:14px;padding:15px;margin-top:20px;font-weight:700}.go.g2{background:var(--up);color:var(--ink);margin-top:14px}
 .rg{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:10px}.rg>span{display:grid;grid-template-columns:1.1fr 1fr;gap:5px}.rg select{width:100%;min-width:0;padding:12px 4px}.rg i{font-style:normal;color:var(--sub);font-weight:700}
 #to{position:absolute;left:16px;right:16px;bottom:84px;background:var(--ink);color:var(--card);border-radius:12px;padding:12px 14px;font-size:14px;z-index:6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lock{position:absolute;inset:0;background:var(--card);z-index:7;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px}#lock h2{font-size:26px}#lock p{color:var(--sub);font-size:14.5px;margin-bottom:10px}#lock input{background:var(--up);border-radius:12px;padding:15px;font-size:17px}#lock button:disabled{opacity:.5}#lock button{background:var(--ink);color:var(--card);border-radius:12px;padding:15px;text-align:center;font-weight:bold}
+#lock{position:absolute;inset:0;background:var(--card);z-index:7;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px}#lock h2{font-size:26px}#lock p{color:var(--sub);font-size:14.5px;margin-bottom:10px}#lock input{background:var(--up);border-radius:12px;padding:15px;font-size:17px}#lock button:disabled{opacity:.5}#lock{overflow-y:auto}#lock .sell{color:var(--sell)}#lock button.lk{background:none;color:var(--buy);padding:10px;font-size:14.5px}nav button[data-n]:not([data-n=""])::after{content:attr(data-n);margin-left:5px;background:var(--deal);color:var(--bg);border-radius:9px;padding:0 6px;font-size:12px}nav.four button{padding:11px 13px}#lock button{background:var(--ink);color:var(--card);border-radius:12px;padding:15px;text-align:center;font-weight:bold}
 /* 유리 카드 (2026-12-30). 흐림 효과는 떠 있는 막대에만 쓴다 */
 #ph,#lock{background:radial-gradient(90% 55% at 12% 0%,var(--amb1),transparent 70%),radial-gradient(80% 50% at 100% 100%,var(--amb2),transparent 70%),var(--bg)}
 .r,.r3,.chip,.fb,#fil input,#fil select,.q,.star{background:var(--glass);border:1px solid var(--edge);border-top-color:var(--top)}option{background:var(--card);color:var(--ink)}
@@ -63,7 +63,7 @@ nav{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));t
 <div id="list"></div><button id="pill" hidden></button>
 <nav id="nav"></nav>
 <div id="dim" hidden></div><div id="sh" role="dialog" aria-label="자세히" hidden></div><div id="to" role="status" hidden></div>
-<form id="lock" hidden><h2>K-Bond</h2><p id="why"></p><input id="mail" type="email" autocomplete="username" placeholder="이메일" aria-label="이메일"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호"><button id="in">열기</button></form></div>
+<form id="lock" hidden></form></div>
 <script>
 // 이 파일에는 호가도, 설정값도, 비밀번호도 없다. 접속 정보와 열쇠는 주소의 # 뒤에 있고 서버로 전송되지 않는다.
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
@@ -74,8 +74,10 @@ const owner=()=>/^[\w-]{10,}$/.test(cfg[3]||'')?cfg[3]:get('kp-uid'),DENY='이 �
 let open=null,dirty=false,S={},X={},meta=null,es=null,tok='',till=0,again=0;
 
 // ---- 받기 ----
-let key=null;async function unseal(s){key??=await crypto.subtle.importKey('raw',U8(cfg[2]),'AES-GCM',false,['decrypt']);const a=U8(s),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.subarray(0,12)},key,a.subarray(12));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
-async function call(u,o){const r=await fetch(u,o),j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(String(j.error?.message||j.error||r.status));e.auth=r.status==400||r.status==401||r.status==403;throw e}return j}
+let key=null;const keyOf=async()=>key??=await crypto.subtle.importKey('raw',U8(cfg[2]),'AES-GCM',false,['encrypt','decrypt']);
+async function seal(o){const z=await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer(),iv=crypto.getRandomValues(new Uint8Array(12)),e=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyOf(),z));return btoa(String.fromCharCode(...iv,...e))}
+async function unseal(s){await keyOf();const a=U8(s),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.subarray(0,12)},key,a.subarray(12));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+async function call(u,o){const r=await fetch(u,o),j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(String(j.error?.message||j.error||r.status));e.code=r.status;e.auth=r.status==400||r.status==401||r.status==403;throw e}return j}
 async function token(){
   if(tok&&Date.now()<till)return tok;const j=await call('https://securetoken.googleapis.com/v1/token?key='+API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(get('kp-rt')||'')});
   tok=j.id_token;till=Date.now()+33e5;put('kp-rt',j.refresh_token);put('kp-uid',j.user_id);return tok}
@@ -87,22 +89,93 @@ async function apply(path,v){
   else if(p[0]=='s'){if(p.length==1){S={};for(const k in v||{})S[k]=await unseal(v[k])}else if(v==null)delete S[p[1]];else S[p[1]]=await unseal(v)}
   else if(p[0]=='r'){if(p.length==1){X={};for(const k in v||{})X[k]=await unseal(v[k])}else if(v==null)delete X[p[1]];else X[p[1]]=await unseal(v)}
 }
-async function listen(){
-  clearTimeout(again);es?.close();es=null;if(document.hidden)return;
+async function stream(){
+  es?.close();es=null;if(document.hidden)return;
   try{const t=await token();if(document.hidden)return;const e=es=new EventSource(DB+'/b/'+owner()+'.json?auth='+t);let got=0;
-    e.addEventListener('put',x=>{got=1;if(err==DENY)err='';const d=JSON.parse(x.data);take(d.path,d.data).then(show)});
-    e.addEventListener('patch',x=>{const d=JSON.parse(x.data);for(const k in d.data)take(d.path+'/'+k,d.data[k]);Q.then(show)});
+    e.addEventListener('put',x=>{if(es!=e)return;got=1;if(err==DENY)err='';const d=JSON.parse(x.data);take(d.path,d.data).then(show)});
+    e.addEventListener('patch',x=>{if(es!=e)return;const d=JSON.parse(x.data);for(const k in d.data)take(d.path+'/'+k,d.data[k]);Q.then(show)});
     e.addEventListener('auth_revoked',()=>{till=0;listen()});e.addEventListener('cancel',()=>note('저장소가 거절했습니다. 규칙을 확인해 주세요'));
     e.onerror=()=>{if(es!=e)return;e.close();es=null;till=Math.min(till,Date.now()+6e4);again=setTimeout(listen,got?3000:8000);if(!got)call(DB+'/b/'+owner()+'/m.json?auth='+t).then(()=>{},x=>{if(x.auth)note(DENY)})};
-  }catch(e){if(e.auth){put('kp-rt',null);lock('다시 로그인해 주세요')}else again=setTimeout(listen,4000)}
+  }catch(e){if(e.auth){put('kp-rt',null);gate('로그인','다시 로그인해 주세요')}else again=setTimeout(listen,4000)}
 }
 let err='';const note=t=>{err=t;tell()};
 function tell(){
   const a=meta?.t?Math.max(0,Math.round((Date.now()-meta.t)/1000)):null,c=meta?.c?Math.round((Date.now()-meta.c)/1000):0,bad=err||(!navigator.onLine?'핸드폰이 인터넷에 연결되지 않았습니다':a==null?'':a>45?'PC에서 새 자료가 안 옵니다':c>75?'PC의 수집기(검은 창)가 멈췄습니다':'');
   const t=meta?.t?new Date(a>45?meta.t:meta.c||meta.t):null;$('off').hidden=!bad;$('off').textContent=bad+(t&&!err?' · '+hm(t.getHours()*60+t.getMinutes())+' 자료':'');$('dot').className=bad?'bad':a==null?'':'on';$('ago').textContent=a==null?(es&&!meta&&S?'자료 기다리는 중':'연결 중'):bad?'멈춤':a<12?'실시간':a+'초 전';$('fake').hidden=!meta?.f;
 }
-function lock(t){$('lock').hidden=false;$('why').textContent=t}
-$('lock').onsubmit=async e=>{e.preventDefault();$('in').disabled=true;try{const j=await call('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('mail').value.trim(),password:$('pw').value,returnSecureToken:true})});tok=j.idToken;till=Date.now()+33e5;put('kp-rt',j.refreshToken);put('kp-uid',j.localId);$('pw').value='';$('lock').hidden=true;listen()}catch(x){$('why').textContent=x.auth?(/TOO_MANY/.test(x.message)?'여러 번 틀려 잠시 막혔습니다. 조금 뒤에 다시 해주세요':'이메일이나 비밀번호가 다릅니다'):'인터넷 연결을 확인해 주세요'}$('in').disabled=false};
+
+// ---- 사용자 승인. PC(phone.js)와 핸드폰 화면(index.html)이 같은 글을 쓴다. 고칠 때는 양쪽을 함께 고친다 ----
+// 저장소: a = 승인(s 1 사용, 0 중지), q = 승인 요청, l = 마지막으로 본 시각. 이름과 회사는 주소의 열쇠로 잠겨 있다
+const KBU=(api,unseal,on)=>{
+  const css=document.createElement('style');css.textContent=`.ust{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:16px 4px 8px;font-weight:700}.ust small{color:var(--sub);font-weight:400;font-size:12.5px}.uu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 13px;margin-bottom:7px;border-radius:14px;background:var(--glass);border:1px solid var(--edge);border-top-color:var(--top)}.uu.w{border-color:var(--deal)}.uu b{font-size:15.5px;overflow-wrap:anywhere}.uu b small{font-weight:400;color:var(--sub);font-size:13.5px;margin-left:6px}.uu p{color:var(--sub);font-size:12.5px;margin:0;grid-column:1;overflow-wrap:anywhere}.uu div{grid-column:2;grid-row:1/3;display:flex;gap:6px}.uu button{border-radius:10px;padding:8px 13px;font-size:14px;font-weight:600;background:var(--up);white-space:nowrap;text-align:center}.uu .y{background:var(--buy);color:var(--bg)}.uu .no{color:var(--sell)}.uu .sure{background:var(--sell);color:var(--bg)}.uu.off :is(b,p){opacity:.65}.uu button:disabled{opacity:.5}@media(max-width:760px){.uu.w{grid-template-columns:1fr}.uu.w div{grid-column:1;grid-row:auto;margin-top:7px}.uu.w button{flex:1}}`;document.head.append(css);
+  let A={},R={},L={},sure='',box=null,why='불러오는 중입니다';const D={},NOW={'.sv':'timestamp'};
+  const day=t=>{const d=new Date(t||0),h=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');return d.toDateString()==new Date().toDateString()?'오늘 '+h:(d.getMonth()+1)+'.'+d.getDate()+' '+h};
+  const wait=()=>Object.keys(R).filter(v=>!A[v]).sort((a,b)=>R[b].t-R[a].t);
+  async function load(){
+    try{const [a,q,l]=await Promise.all(['a','q','l'].map(k=>api(k)));A=a||{};R=q||{};L=l||{};
+      for(const o of [...Object.values(A),...Object.values(R)])if(o.d&&!D[o.d])try{const x=await unseal(o.d);D[o.d]={n:String(x.n||''),c:String(x.c||''),i:String(x.i||'')}}catch(e){D[o.d]={n:'(이름을 읽지 못함)',c:'',i:''}}
+      why=''}catch(e){why=e.code==401||e.code==403?'파이어베이스 규칙을 새 내용으로 바꿔야 쓸 수 있습니다':'목록을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요'}
+    on(why?0:wait().length);draw()}
+  const put1=(v,o)=>api('a',v,'PUT',o),del=(k,v)=>api(k,v,'DELETE');
+  const btn=(t,c,go)=>{const b=el('button',c,t);b.type='button';b.onclick=async()=>{b.disabled=true;try{await go()}catch(e){why='바꾸지 못했습니다. 다시 눌러 주세요';draw();return}await load()};return b};
+  // 되돌리기 어려운 것은 한 번 더 눌러야 한다
+  const twice=(k,t,ask,go)=>{if(sure==k)return btn(ask,'sure',async()=>{sure='';await go()});const b=el('button','no',t);b.type='button';b.onclick=()=>{sure=k;draw()};return b};
+  function row(v,s){
+    const o=A[v]||R[v],x=D[o.d]||{n:'?',c:'',i:''},r=el('div','uu'+(s=='대기'?' w':s=='중지'?' off':'')),b=el('b','',x.n),a=el('div'),l=L[v],m=l?Math.floor((Date.now()-l)/6e4):0;b.append(el('small','',x.c));
+    r.append(b,el('p','','아이디 '+x.i+' · '+(s=='대기'?day(o.t)+' 요청':s=='중지'?day(o.x)+' 중지':(!l?'아직 안 봄':m<7?'방금 봄':day(l)+'에 봄')+' · '+day(o.t).replace(/ \d+:\d+$/,'')+' 승인')),a);
+    if(s=='대기')a.append(btn('승인','y',async()=>{await put1(v,{s:1,t:NOW,d:o.d});await del('q',v)}),twice('r'+v,'거절','거절할까요?',()=>del('q',v)));
+    else if(s=='사용')a.append(twice('x'+v,'권한 뺏기','뺏을까요?',()=>put1(v,{s:0,t:o.t,x:NOW,d:o.d})));
+    else a.append(btn('다시 허용','',()=>put1(v,{s:1,t:NOW,d:o.d})),twice('d'+v,'삭제','지울까요?',async()=>{await del('l',v);await del('q',v);await del('a',v)}));
+    return r}
+  function draw(){
+    if(!box)return;const o=[];if(why)o.push(el('p','none empty',why));
+    else for(const [s,t,d,v] of [['대기','승인 대기','이름을 직접 확인한 뒤 승인하세요',wait()],...[['사용','사용 중','뺏으면 그 사람 화면이 닫힙니다',1],['중지','권한 없음','호가를 볼 수 없습니다',0]].map(x=>[...x.slice(0,3),Object.keys(A).filter(v=>A[v].s==x[3]).sort((a,b)=>(L[b]||0)-(L[a]||0))])]){
+      if(!v.length&&s=='중지')continue;const h=el('div','ust',t+' '+v.length+'명');h.append(el('small','',v.length?d:s=='대기'?'기다리는 사람이 없습니다':'아직 없습니다'));o.push(h,...v.map(x=>row(x,s)))}
+    box.replaceChildren(...o)}
+  return {load,show(b){if(box!=b)sure='';box=b;draw()},hide(){box=null}};
+};
+
+// ---- 승인받은 사람만 본다. 주인이 아니면 내 승인 상태를 먼저 듣고, 승인일 때만 호가를 받는다 ----
+let ws=null,ask=0,gated=null,live=false;const isOwner=()=>!!get('kp-uid')&&owner()==get('kp-uid'),at=async(k,v,verb,o)=>call(DB+'/'+k+'/'+owner()+(v?'/'+v:'')+'.json?auth='+await token()+(verb?'&print=silent':''),verb?{method:verb,...o!==undefined?{body:JSON.stringify(o)}:{}}:undefined);
+let waiting=0;const users=KBU((k,v,verb,o)=>at(k,v,verb,o),unseal,n=>{waiting=n;const b=$('nav').lastChild;if(isOwner()&&b)b.dataset.n=n||''});
+const hush=()=>{clearTimeout(again);clearTimeout(ask);es?.close();es=null;ws?.close();ws=null};
+async function listen(){
+  hush();if(document.hidden||!get('kp-rt'))return;tabs();
+  if(isOwner()){gate(null);users.load();return stream()}
+  try{const t=await token();if(document.hidden)return;const e=ws=new EventSource(DB+'/a/'+owner()+'/'+get('kp-uid')+'/s.json?auth='+t);let got=0;
+    e.addEventListener('put',x=>{if(ws!=e)return;got=1;err='';status(JSON.parse(x.data).data)});
+    e.addEventListener('auth_revoked',()=>{till=0;listen()});e.addEventListener('cancel',()=>{again=setTimeout(listen,4000)});
+    e.onerror=()=>{if(ws!=e)return;e.close();ws=null;till=Math.min(till,Date.now()+6e4);again=setTimeout(listen,got?3000:8000);if(!got)at('a',get('kp-uid')).then(()=>{},x=>{if(x.auth)note('저장소가 거절했습니다. 관리자에게 알려 주세요')})};
+  }catch(e){if(e.auth){put('kp-rt',null);gate('로그인','다시 로그인해 주세요')}else again=setTimeout(listen,4000)}
+}
+function status(s){
+  clearTimeout(ask);live=s===1;
+  if(live){put('kp-req',null);gate(null);if(!es)stream();stamp();return}
+  es?.close();es=null;Q=Q.then(()=>{S={};X={};meta=null;dirty=true;if(!$('sh').hidden)shut();show()});if(s===0)gate('중지');else pending()}
+async function pending(){ // 요청이 남아 있으면 기다리는 중, 없으면 신청 화면
+  try{const q=await at('q',get('kp-uid'));if(live||isOwner())return;if(q)gate('대기');else if(gated!='신청')gate(get('kp-req')?'거절':'신청')}catch(e){}
+  if(gated=='대기'||!gated)ask=setTimeout(pending,8000)}
+const stamp=()=>{if(live&&!document.hidden)at('l',get('kp-uid'),'PUT',{'.sv':'timestamp'}).catch(()=>{})};setInterval(stamp,3e5);setInterval(()=>{if(!document.hidden&&get('kp-rt')&&isOwner())users.load()},3e4);
+const mailOf=i=>i.includes('@')?i:i.toLowerCase()+'@kbond.example.com',auth=(how,i,p)=>call('https://identitytoolkit.googleapis.com/v1/accounts:'+how+'?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:mailOf(i),password:p,returnSecureToken:true})}).then(j=>{tok=j.idToken;till=Date.now()+33e5;put('kp-rt',j.refreshToken);put('kp-uid',j.localId)});
+function out(){hush();live=false;tok='';for(const k of ['kp-rt','kp-uid','kp-req'])put(k,null);gate('로그인')}
+function gate(g,t){
+  const f=$('lock');if(!g){gated=null;f.hidden=true;return}if(gated==g&&!t&&!f.hidden)return;gated=g;f.hidden=false;
+  const why=el('p','',t||''),say=t=>{why.textContent=t;why.className='sell'},inp=(ph,ty,ac,max)=>{const i=el('input');i.type=ty;i.placeholder=ph;i.setAttribute('aria-label',ph);i.autocomplete=ac;i.maxLength=max;i.autocapitalize='off';return i},lk=(t,go)=>{const b=el('button','lk',t);b.type='button';b.onclick=go;return b},ok=t=>el('button','',t),other=lk('다른 아이디로 로그인',out);
+  const card=(h,p,...x)=>{why.textContent=p;f.replaceChildren(el('h2','',h),why,...x)};f.onsubmit=e=>e.preventDefault();
+  const run=(b,go)=>async e=>{e.preventDefault();b.disabled=true;try{const m=await go();if(m)say(m)}catch(x){const m=x.message||'';say(/TOO_MANY/.test(m)?'여러 번 틀려 잠시 막혔습니다. 조금 뒤에 다시 해주세요':/EMAIL_EXISTS/.test(m)?'이미 쓰고 있는 아이디입니다. 본인 것이면 로그인해 주세요':/WEAK_PASSWORD/.test(m)?'비밀번호를 8자 이상으로 적어 주세요':/ADMIN_ONLY|NOT_ALLOWED/.test(m)?'새 아이디를 만들 수 없게 되어 있습니다. 관리자에게 알려 주세요':/LOGIN_CRED|PASSWORD|EMAIL_NOT|INVALID_EMAIL|DISABLED/.test(m)?'아이디나 비밀번호가 다릅니다':x.auth?'저장소가 거절했습니다. 관리자에게 알려 주세요':'인터넷 연결을 확인해 주세요')}b.disabled=false};
+  if(g=='로그인'){
+    const i=inp('아이디','text','username',80),p=inp('비밀번호','password','current-password',80),b=ok('로그인');card('K-Bond',t||'이 핸드폰에서 처음 한 번만 로그인합니다',i,p,b,...cfg[3]?[lk('처음이에요. 승인 요청하기',()=>gate('신청'))]:[]);
+    f.onsubmit=run(b,async()=>{if(!i.value.trim()||!p.value)return '아이디와 비밀번호를 적어 주세요';await auth('signInWithPassword',i.value.trim(),p.value);gate(null);listen()});
+  }else if(g=='신청'){
+    const had=!!get('kp-rt'),n=inp('이름','text','name',20),c=inp('회사 이름','text','organization',30),i=inp('아이디 (영문·숫자 4자 이상)','text','username',20),p=inp('비밀번호 (8자 이상)','password','new-password',80),b=ok('승인 요청');
+    card('승인 요청','이름과 회사는 승인 여부를 정하는 데만 쓰고, 이용이 끝나면 지웁니다. 마지막으로 본 시각도 관리자에게 보입니다.',n,c,...had?[]:[i,p],b,had?other:lk('이미 아이디가 있어요',()=>gate('로그인')));
+    f.onsubmit=run(b,async()=>{const N=n.value.trim(),O=c.value.trim(),I=i.value.trim().toLowerCase();if(!N||!O)return '이름과 회사를 적어 주세요';
+      if(!get('kp-rt')){if(!/^[a-z0-9][a-z0-9_-]{2,18}[a-z0-9]$/.test(I))return '아이디는 영문과 숫자로 4~20자입니다';if(p.value.length<8)return '비밀번호를 8자 이상으로 적어 주세요';await auth('signUp',I,p.value);put('kp-id',I)}
+      await at('q',get('kp-uid'),'PUT',{d:await seal({n:N,c:O,i:I||get('kp-id')||'(전에 만든 아이디)'}),t:{'.sv':'timestamp'}});put('kp-req','1');gate('대기');listen()});
+  }else if(g=='대기')card('승인을 기다리는 중입니다','승인되면 호가 화면이 저절로 열립니다. 이 화면을 닫아도 요청은 남아 있습니다.',other);
+  else if(g=='거절')card('승인되지 않았습니다','적은 이름과 회사는 지웠습니다. 관리자에게 확인해 주세요.',lk('다시 요청하기',()=>{put('kp-req',null);gate('신청')}),other);
+  else card('이용 권한이 없습니다','관리자가 이용을 중지했습니다. 다시 보려면 관리자에게 연락해 주세요.',other);
+}
 
 // ---- 받은 묶음 → 종목. 원래 모양: [이름,만기,정렬,만기칸,민평,팔자,사자,거래,발행], 호가: [가격,레벨,이름들,수량,분,표시,확인,글 번호들] ----
 const hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),mid=()=>{const d=new Date();d.setHours(0,0,0,0);return +d},now=()=>Math.floor((Date.now()-mid())/6e4),ago=t=>{const m=now()-t;return m<0?hm(t):m<1?'방금':m<60?m+'분 전':hm(t)},qty=q=>q?(/^\d+$/.test(q)?(+q).toLocaleString()+'억':q):'';
@@ -146,7 +219,7 @@ function group(a,min,deal){
 }
 const names=s=>{const k=K.filter(x=>s.has(x));return k.length>3?k.slice(0,2).join('·')+' 외 '+(k.length-2):k.join('·')},cond=()=>[names(my.k)||'모든 섹터',rs(my.r),my.s=='모두'?'':my.s].filter(Boolean).join(' ');
 function draw(){
-  const L=$('list'),y=L.scrollTop,t=$('ttl');let a;$('fil').hidden=tab=='내 조건';$('win').hidden=tab=='거래';$('mt').textContent=rs(all)||'만기 전체';$('mt').className='fb'+(rs(all)?' on':'');$('pill').hidden=true;
+  const L=$('list'),y=L.scrollTop,t=$('ttl');let a;if(tab=='사용자'){$('fil').hidden=$('pill').hidden=true;t.replaceChildren(el('span','','사용자'));t.onclick=null;users.show(L);return}users.hide();$('fil').hidden=tab=='내 조건';$('win').hidden=tab=='거래';$('mt').textContent=rs(all)||'만기 전체';$('mt').className='fb'+(rs(all)?' on':'');$('pill').hidden=true;
   if(tab=='내 조건'){
     const base=seen>mid()?Math.floor((seen-mid())/6e4):1e9;a=mineAll();const n=a.filter(b=>b.at>=base),o=a.filter(b=>b.at<base),was=shown;shown=new Set(a.map(b=>b.sig));if(a.length)looked=true;
     const R=b=>{const r=row(b,base);if(was?.size&&!was.has(b.sig))r.classList.add('pop');return r};L.replaceChildren(...n.length?[el('p','sec n','지난번 본 뒤 새로 나온 호가 '+n.length),...n.map(R)]:[],...o.length?[el('p','sec',base==1e9?'오늘 나온 호가 '+o.length+' · 최신순':n.length?'그 전에 나온 호가':'새로 나온 호가 없음'),...o.map(R)]:[]);
@@ -160,7 +233,7 @@ function draw(){
 // 새 자료가 왔을 때. 내 조건에서 아래를 읽는 중이면 목록을 움직이지 않고 위에 알린다
 function show(){
   tell();if(!dirty)return;dirty=false;build();if(first&&B.length){first=false;edit();return}if(open){detail(open);return}if(!$('sh').hidden)return;
-  if(tab=='내 조건'&&$('list').scrollTop>30&&shown){const n=mineAll().filter(b=>!shown.has(b.sig)).length;if(n){$('pill').textContent='새 호가 '+n+'개 ↑';$('pill').hidden=false}return}draw();
+  if(tab=='내 조건'&&$('list').scrollTop>30&&shown){const n=mineAll().filter(b=>!shown.has(b.sig)).length;if(n){$('pill').textContent='새 호가 '+n+'개 ↑';$('pill').hidden=false}return}if(tab!='사용자')draw();
 }
 $('pill').onclick=()=>{$('list').scrollTop=0;draw()};$('list').addEventListener('scroll',()=>{if(!$('pill').hidden&&$('list').scrollTop<5)draw()},{passive:true});
 
@@ -193,7 +266,7 @@ const wide=new Set();let off2;async function copy(t){t=t.replace(/\s+/g,' ').tri
 
 // ---- 누르는 곳 ----
 function tagsUp(){$('tags').replaceChildren(...tags.map(w=>{const b=el('button','',w+' ×');b.setAttribute('aria-label',w+' 지우기');b.onclick=()=>{tags=tags.filter(x=>x!=w);tagsUp()};return b}));$('tags').hidden=!tags.length;$('q').placeholder=tags.length?'더 쓰고 Enter':'종목·만기 (28/10)';draw();$('list').scrollTop=0}
-const tabs=()=>$('nav').replaceChildren(...['내 조건','전체','거래'].map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==tab);b.onclick=()=>{tab=k;tabs();draw();$('list').scrollTop=0};return b}));
+const tabs=()=>{const me=!!get('kp-rt')&&isOwner();if(!me&&tab=='사용자'){tab='내 조건';draw()}$('nav').className=me?'four':'';$('nav').replaceChildren(...['내 조건','전체','거래',...me?['사용자']:[]].map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==tab);if(k=='사용자')b.dataset.n=waiting||'';b.onclick=()=>{tab=k;tabs();draw();$('list').scrollTop=0;if(k=='사용자')users.load()};return b}))};
 $('ff').onsubmit=e=>{e.preventDefault();const w=$('q').value.trim().toLowerCase();if(!w)return;if(!tags.includes(w))tags.push(w);$('q').value='';tagsUp()};$('q').oninput=()=>{draw();$('list').scrollTop=0};$('mt').onclick=mat;$('dim').onclick=shut;addEventListener('keydown',e=>e.key=='Escape'&&!$('sh').hidden&&shut());
 $('win').append(...WN.map(x=>new Option(x[0])));$('win').selectedIndex=Math.max(0,WN.findIndex(x=>x[1]==get('kp-win')));$('win').onchange=()=>{put('kp-win',WN[$('win').selectedIndex][1]);draw();$('list').scrollTop=0};
 const th=t=>{document.documentElement.dataset.theme=t;put('kp-theme',t)};$('th').onclick=()=>th(document.documentElement.dataset.theme=='dark'?'light':'dark');th(get('kp-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));
@@ -201,7 +274,7 @@ const th=t=>{document.documentElement.dataset.theme=t;put('kp-theme',t)};$('th')
 const vv=window.visualViewport;if(vv)vv.addEventListener('resize',()=>{if(Math.abs(vv.scale-1)>.01)return;document.body.style.height=innerHeight-vv.height>120?vv.height+'px':'';scrollTo(0,0)});
 // 화면을 떠날 때 시각을 적어 두고, 돌아오면 그 뒤에 나온 것을 위로 올린다
 const leave=()=>{if(looked){put('kp-seen',Date.now());looked=false}};addEventListener('pagehide',leave);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){leave();es?.close();es=null;clearTimeout(again)}else{seen=+get('kp-seen')||0;if($('sh').hidden)draw();if($('lock').hidden)listen()}});addEventListener('online',()=>$('lock').hidden&&listen());
+document.addEventListener('visibilitychange',()=>{if(document.hidden){leave();hush()}else{seen=+get('kp-seen')||0;if($('sh').hidden)draw();if(API&&DB&&cfg[2])listen()}});addEventListener('online',()=>API&&DB&&cfg[2]&&listen());
 tabs();bar();draw();setInterval(tell,1000);setInterval(()=>{if(!document.hidden&&$('sh').hidden&&$('pill').hidden)draw()},60000);
-if(!API||!DB||!cfg[2])note('PC에서 복사한 핸드폰용 주소로 열어 주세요');else if(!get('kp-rt'))lock('이 핸드폰에서 처음 한 번만 로그인합니다');else listen();
+if(!API||!DB||!cfg[2])note('PC에서 복사한 핸드폰용 주소로 열어 주세요');else if(!get('kp-rt'))gate('로그인');else listen();
 </script></body></html>
