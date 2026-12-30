@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="K-Bond"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app">
 <title>K-Bond</title>
 <style>
 :root{--bg:#0a1224;--card:#131e36;--up:#22304f;--ink:#f1f5fc;--sub:#a3b3cc;--line:#2a3a5c;--buy:#6db8ff;--sell:#ff8085;--deal:#ffd277;--ok:#63dcc2;--glass:linear-gradient(180deg,#a9c6ff1f,#a9c6ff0f);--edge:#b4cdff26;--top:#cfe0ff40;--hov:#b4cdff26;--shade:#02081a73;--bar:#16233fd9;--amb1:#1d3a66;--amb2:#2a2350;--hit:#6db8ff2b;--hitb:#6db8ffbf;--hitg:#6db8ff52;--gold:linear-gradient(90deg,#ffd2772b,#a9c6ff0f);--goldb:#ffd27766;color-scheme:dark}
@@ -680,6 +680,14 @@ function draw(){
 const to=m=>{mode=m;save();draw();sbNav()};{const x=el('button');x.id='b-x';x.setAttribute('aria-label','닫기');x.onclick=()=>root.classList.remove('see');root.append(x);$('rows').addEventListener('click',()=>root.classList.add('see'))}
 return {to,go,get mode(){return mode},open(){draw();go()}};
 })();
-tabs();bar();draw();setInterval(tell,1000);setInterval(()=>{if(!document.hidden&&$('sh').hidden&&$('pill').hidden)draw()},60000);
+// ---- 새 화면이 올라왔으면 알아서 바꾼다. 서버의 올린 시각이 지금 화면보다 나중이면 새 주소(?v=)로 다시 연다. 같은 판으로는 한 번만 시도한다 ----
+{const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}},page=location.origin+location.pathname,mine=Date.parse(document.lastModified);let last=0,touched=0;
+for(const e of ['pointerdown','keydown'])addEventListener(e,()=>touched=Date.now(),true);
+const renew=async()=>{if(document.hidden||!/^http/.test(location.protocol)||Date.now()-last<3e4)return;last=Date.now();
+  try{const r=await fetch(page+'?c='+Date.now(),{method:'HEAD',cache:'no-store'}),t=Date.parse(r.headers.get('last-modified'));if(!r.ok||!(t>mine+2000)||mem('kp-ver')==t)return;
+    if(Date.now()-touched<2e4||!$('sh').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)){last=0;setTimeout(renew,2e4);return} // 쓰는 중이면 손을 뗀 뒤에
+    mem('kp-ver',t);if(mem('kp-ver')!=t)return;mem('kp-back',tab);location.replace(page+'?v='+t+location.hash)}catch(e){}};
+const back=mem('kp-back');if(back){mem('kp-back',null);tab=back}
+renew();setInterval(renew,6e5);document.addEventListener('visibilitychange',renew)}tabs();bar();draw();setInterval(tell,1000);setInterval(()=>{if(!document.hidden&&$('sh').hidden&&$('pill').hidden)draw()},60000);
 if(!API||!DB||!cfg[2])note('PC에서 복사한 핸드폰용 주소로 열어 주세요');else if(!get('kp-rt'))gate('로그인');else listen();
 </script></body></html>
