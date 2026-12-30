@@ -56,11 +56,34 @@ header{border:0;padding-bottom:6px}#ttl{font-size:18px;letter-spacing:-.02em}
 .hit{border-radius:9px;background:var(--hit);box-shadow:inset 0 0 0 1px var(--hitb),0 0 14px var(--hitg)}.gap{font-style:normal;font-weight:700;color:var(--buy)}
 nav{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;gap:2px;border-radius:28px;padding:5px;background:var(--bar);border:1px solid var(--edge);border-top-color:var(--top);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 10px 30px var(--shade)}nav button{padding:11px 21px;border-radius:23px;font-weight:700;white-space:nowrap}nav button[aria-pressed=true]{background:var(--hov);box-shadow:inset 0 0 0 1px var(--edge)}
 #sh{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));border-radius:26px;border:1px solid var(--edge);border-top-color:var(--top)}#to{bottom:calc(92px + env(safe-area-inset-bottom))}
+/* PC 모드 (2026-12-30 사용자 승인): 넓은 화면에서만. 모양은 PC 대시보드와 같다 */
+body:not(.pc) .pc1{display:none!important}
+.pc #ph{max-width:none;font-size:14px}.pc :is(#fil,#nav,#pill){display:none!important}.pc:not(.us) #list,.us #grid,.us :is(#pw,#pr){display:none!important}.pc #list{width:min(980px,100%);margin:0 auto;padding:4px 16px 24px;scrollbar-width:thin}
+.pc header{gap:12px;padding:10px 16px 0;min-height:0}.pc #ttl{flex:none;cursor:default}.pc #pr{margin-left:auto}.pc.us #th{margin-left:auto}.pc #th{padding:5px 11px;font-size:15px}.pc :is(#pv,#pw,#pr,#th){background:var(--glass);border:1px solid var(--edge);border-top-color:var(--top);border-radius:10px}#pr,#pw{padding:6px 12px;font-size:13px;font-weight:400;white-space:nowrap;cursor:pointer}
+#pv{display:flex;border-radius:12px!important;padding:3px}#pv button{padding:5px 15px;border-radius:9px;font-weight:700;color:var(--sub);white-space:nowrap}#pv button[aria-pressed=true]{background:var(--hov);color:var(--ink)}#pv button[data-n]:not([data-n=""])::after{content:attr(data-n);margin-left:5px;background:var(--deal);color:var(--bg);border-radius:9px;padding:0 6px;font-size:12px}
+.pc #lock{align-items:center}.pc #lock>*{width:100%;max-width:380px}.pc #to{left:50%;right:auto;bottom:24px;transform:translateX(-50%);max-width:min(90vw,700px)}
+#grid{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:10px;padding:10px 14px 14px;line-height:1.4}
+#grid .pane{container-type:inline-size;background:var(--glass);border:1px solid var(--edge);border-top-color:var(--top);border-radius:16px;box-shadow:0 8px 26px var(--shade);display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#grid .set{display:flex;gap:6px;padding:10px 12px 5px}#grid .set :is(select,input){background:var(--up);border-radius:8px;padding:6px 9px;min-width:0;font-size:14px}#grid .set select{font-weight:700;cursor:pointer}#grid .set input{flex:1;width:60px}#grid .set input::placeholder{color:var(--sub)}#grid .set .s{font-weight:400;color:var(--sub)}#grid .wide .k,#grid .any .t{opacity:.4}
+#grid .bag{display:flex;flex-wrap:wrap;gap:4px;padding:2px 12px 4px;max-height:62px;overflow-y:auto}#grid .bag button{background:var(--up);border:1px solid var(--buy);border-radius:7px;padding:1px 7px;font-size:12.5px;font-weight:700}
+#grid :is(.head,.row){display:grid;grid-template-columns:minmax(84px,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:0 2px;width:100%;align-items:center}#grid .head{font-weight:700;padding:1px 20px 4px 21px}#grid .head span:first-child{font-weight:400;color:var(--sub)}#grid .head span+span{padding-left:6px}
+#grid .rows{flex:1;overflow-y:scroll;scrollbar-width:thin;padding:0 3px 6px 10px}#grid .row{height:36px;border-radius:9px;margin-bottom:3px;padding:0 3px 0 10px;line-height:1.15;background:var(--glass);border:1px solid var(--edge);border-top-color:var(--top);content-visibility:auto;contain-intrinsic-size:auto 36px}#grid .row:hover{background:var(--hov)}#grid .row[aria-expanded=true]{border-radius:9px 9px 0 0;margin-bottom:0}#grid .row.dl{background:var(--gold);border-color:var(--goldb)}
+#grid .n{min-width:0}#grid .n :is(b,span){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#grid .n b{font-size:14px;line-height:17px}#grid .n span{color:var(--sub);font-size:11px;line-height:13px}
+#grid .c{min-width:0;white-space:nowrap;overflow:hidden;padding:0 6px}#grid .c strong{font-size:16px;font-weight:600;line-height:17px}#grid .c em{font-style:normal;font-weight:700;font-size:11px;margin-left:4px;letter-spacing:-.3px}#grid .c small{display:block;color:var(--sub);font-size:11px;line-height:13px;overflow:hidden;text-overflow:ellipsis}#grid .c .w{font-size:14px}#grid .c.no{color:var(--sub);font-size:13px}#grid .c.old{opacity:.55}#grid .c.two{grid-column:2/4}
+#grid .shut :is(strong,em){opacity:.5}#grid .iss{line-height:14px;display:inline-block}#grid .iss.z{color:var(--sub)}#grid small .iss{font-size:10.5px;line-height:11px;vertical-align:0}#grid .past :is(strong,em){opacity:.42;text-decoration:line-through;text-decoration-thickness:1px}#grid .c.hit{align-self:stretch;margin:1px 0;border-radius:7px;padding-top:1px}
+#grid .tag{font-style:normal;font-size:11px;font-weight:700;background:var(--deal);color:var(--card);border-radius:4px;padding:0 5px;line-height:15px;display:inline-block;margin-right:6px;vertical-align:1px}#grid .dgt{font-style:normal;font-size:10.5px;font-weight:700;color:var(--deal);border:1px solid;border-radius:4px;padding:0 3px;line-height:11px;display:inline-block;margin-right:4px}
+#grid .mv{font-style:normal;font-size:10.5px;font-weight:700;color:var(--sell);border:1px solid;border-radius:4px;padding:0 3px;line-height:11px;display:inline-block;margin-right:4px}
+#grid .path{display:block;font-size:13.5px;line-height:17px;overflow:hidden;text-overflow:ellipsis}#grid .path i{font-style:normal;color:var(--sub)}#grid .path b{color:var(--deal)}
+#grid .pl{display:flex;align-items:center;gap:8px;height:20px;margin-bottom:3px;padding:0 8px 0 11px;font-weight:700;font-size:12.5px}#grid .pl small{font-size:11px;color:var(--sub);font-weight:400}#grid .pl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--sub),transparent);opacity:.7}
+#grid .more{background:var(--up);border:1px solid var(--edge);border-top:0;border-radius:0 0 9px 9px;margin-bottom:3px;padding:6px 12px 8px;font-size:13px}#grid .more p{padding:5px 0}#grid .more p+p{border-top:1px solid var(--line)}#grid .more small{display:block;color:var(--sub);font-size:12px}#grid .more .src{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:12em;overflow-y:auto}#grid .cp{cursor:pointer}#grid .cp:hover .src{text-decoration:underline;text-decoration-color:var(--sub);text-underline-offset:3px}#grid .more small button:hover{color:var(--ink);text-decoration:underline}#grid .none{padding:34px 12px}
+@container(max-width:440px){#grid .set{gap:4px;padding:8px 8px 5px}#grid .set :is(select,input){padding:7px 4px;font-size:13px}#grid .set .s{width:66px;font-size:12px}#grid .head{padding-left:17px}#grid .rows{padding-left:7px}#grid .row{padding-left:9px}#grid .c{padding-inline:4px}#grid .head span+span{padding-left:4px}#grid .n b{font-size:13px}#grid .c strong{font-size:14px}#grid .c em{font-size:10.5px;margin-left:3px;letter-spacing:-.6px}#grid .c .w{font-size:13px}#grid :is(.c small,.n span){font-size:10.5px;letter-spacing:-.3px}#grid .iss{font-size:10px;padding:0 2px;margin-right:3px;letter-spacing:-.5px}#grid .path{font-size:12.5px;letter-spacing:-.3px}}
+@container(max-width:520px){#grid .path .far{display:none}}
+@media(max-width:1000px) and (min-height:640px){#grid{grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
 </style></head><body>
-<div id="ph"><header><button id="ttl"></button><i id="dot"></i><span id="ago">연결 중</span><button id="th" aria-label="밝기 바꾸기">◐</button></header><p id="off" role="status" hidden></p><p id="fake" hidden>시험용 가짜 자료입니다</p>
+<div id="ph"><header><button id="ttl"></button><span id="pv" class="pc1" role="group" aria-label="화면 종류"></span><select id="pw" class="pc1" aria-label="표시 시간"></select><i id="dot"></i><span id="ago">연결 중</span><button id="pr" class="pc1" title="여섯 칸을 처음 모양으로 되돌립니다">초기화</button><button id="th" aria-label="밝기 바꾸기">◐</button></header><p id="off" role="status" hidden></p><p id="fake" hidden>시험용 가짜 자료입니다</p>
 <div id="fil" hidden><div id="tags" hidden></div><form class="f" id="ff"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="종목·만기 (28/10)" aria-label="종목, 만기, 이름 검색"><button id="mt" type="button" class="fb"></button><select id="win" aria-label="표시 시간"></select></form><div id="bar"></div></div>
-<div id="list"></div><button id="pill" hidden></button>
+<main id="grid" class="pc1"></main><div id="list"></div><button id="pill" hidden></button>
 <nav id="nav"></nav>
 <div id="dim" hidden></div><div id="sh" role="dialog" aria-label="자세히" hidden></div><div id="to" role="status" hidden></div>
 <form id="lock" hidden></form></div>
@@ -100,7 +123,7 @@ async function stream(){
 }
 let err='';const note=t=>{err=t;tell()};
 function tell(){
-  const a=meta?.t?Math.max(0,Math.round((Date.now()-meta.t)/1000)):null,c=meta?.c?Math.round((Date.now()-meta.c)/1000):0,bad=err||(!navigator.onLine?'핸드폰이 인터넷에 연결되지 않았습니다':a==null?'':a>45?'PC에서 새 자료가 안 옵니다':c>75?'PC의 수집기(검은 창)가 멈췄습니다':'');
+  const a=meta?.t?Math.max(0,Math.round((Date.now()-meta.t)/1000)):null,c=meta?.c?Math.round((Date.now()-meta.c)/1000):0,bad=err||(!navigator.onLine?'인터넷에 연결되지 않았습니다':a==null?'':a>45?'PC에서 새 자료가 안 옵니다':c>75?'PC의 수집기(검은 창)가 멈췄습니다':'');
   const t=meta?.t?new Date(a>45?meta.t:meta.c||meta.t):null;$('off').hidden=!bad;$('off').textContent=bad+(t&&!err?' · '+hm(t.getHours()*60+t.getMinutes())+' 자료':'');$('dot').className=bad?'bad':a==null?'':'on';$('ago').textContent=a==null?(es&&!meta&&S?'자료 기다리는 중':'연결 중'):bad?'멈춤':a<12?'실시간':a+'초 전';$('fake').hidden=!meta?.f;
 }
 
@@ -137,7 +160,7 @@ const KBU=(api,unseal,on)=>{
 
 // ---- 승인받은 사람만 본다. 주인이 아니면 내 승인 상태를 먼저 듣고, 승인일 때만 호가를 받는다 ----
 let ws=null,ask=0,gated=null,live=false;const isOwner=()=>!!get('kp-uid')&&owner()==get('kp-uid'),at=async(k,v,verb,o)=>call(DB+'/'+k+'/'+owner()+(v?'/'+v:'')+'.json?auth='+await token()+(verb?'&print=silent':''),verb?{method:verb,...o!==undefined?{body:JSON.stringify(o)}:{}}:undefined);
-let waiting=0;const users=KBU((k,v,verb,o)=>at(k,v,verb,o),unseal,n=>{waiting=n;const b=$('nav').lastChild;if(isOwner()&&b)b.dataset.n=n||''});
+let waiting=0;const users=KBU((k,v,verb,o)=>at(k,v,verb,o),unseal,n=>{waiting=n;if(isOwner())for(const b of [$('nav').lastChild,$('pv').lastChild])if(b)b.dataset.n=n||''});
 const hush=()=>{clearTimeout(again);clearTimeout(ask);es?.close();es=null;ws?.close();ws=null};
 async function listen(){
   hush();if(document.hidden||!get('kp-rt'))return;tabs();
@@ -164,7 +187,7 @@ function gate(g,t){
   const card=(h,p,...x)=>{why.textContent=p;f.replaceChildren(el('h2','',h),why,...x)};f.onsubmit=e=>e.preventDefault();
   const run=(b,go)=>async e=>{e.preventDefault();b.disabled=true;try{const m=await go();if(m)say(m)}catch(x){const m=x.message||'';say(/TOO_MANY/.test(m)?'여러 번 틀려 잠시 막혔습니다. 조금 뒤에 다시 해주세요':/EMAIL_EXISTS/.test(m)?'이미 쓰고 있는 아이디입니다. 본인 것이면 로그인해 주세요':/WEAK_PASSWORD/.test(m)?'비밀번호를 8자 이상으로 적어 주세요':/ADMIN_ONLY|NOT_ALLOWED/.test(m)?'새 아이디를 만들 수 없게 되어 있습니다. 관리자에게 알려 주세요':/LOGIN_CRED|PASSWORD|EMAIL_NOT|INVALID_EMAIL|DISABLED/.test(m)?'아이디나 비밀번호가 다릅니다':x.auth?'저장소가 거절했습니다. 관리자에게 알려 주세요':'인터넷 연결을 확인해 주세요')}b.disabled=false};
   if(g=='로그인'){
-    const i=inp('아이디','text','username',80),p=inp('비밀번호','password','current-password',80),b=ok('로그인');card('K-Bond',t||'이 핸드폰에서 처음 한 번만 로그인합니다',i,p,b,...cfg[3]?[lk('처음이에요. 승인 요청하기',()=>gate('신청'))]:[]);
+    const i=inp('아이디','text','username',80),p=inp('비밀번호','password','current-password',80),b=ok('로그인');card('K-Bond',t||'이 기기에서 처음 한 번만 로그인합니다',i,p,b,...cfg[3]?[lk('처음이에요. 승인 요청하기',()=>gate('신청'))]:[]);
     f.onsubmit=run(b,async()=>{if(!i.value.trim()||!p.value)return '아이디와 비밀번호를 적어 주세요';await auth('signInWithPassword',i.value.trim(),p.value);gate(null);listen()});
   }else if(g=='신청'){
     const had=!!get('kp-rt'),n=inp('이름','text','name',20),c=inp('회사 이름','text','organization',30),i=inp('아이디 (영문·숫자 4자 이상)','text','username',20),p=inp('비밀번호 (8자 이상)','password','new-password',80),b=ok('승인 요청');
@@ -181,8 +204,8 @@ function gate(g,t){
 const hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),mid=()=>{const d=new Date();d.setHours(0,0,0,0);return +d},now=()=>Math.floor((Date.now()-mid())/6e4),ago=t=>{const m=now()-t;return m<0?hm(t):m<1?'방금':m<60?m+'분 전':hm(t)},qty=q=>q?(/^\d+$/.test(q)?(+q).toLocaleString()+'억':q):'';
 const who=w=>{const a=w.split(', ');return a[0]+(a.length>1?' 외 '+(a.length-1)+'명':'')},newest=a=>a.reduce((x,y)=>!x||y[4]>x[4]?y:x,null);
 let B=[];
-function build(){B=[];for(const s in S)for(const x of S[s]){const d=new Date(x[2]),k=K[+s.slice(1)];B.push({k,n:x[0],m:x[1],e:x[2],ym:d.getUTCFullYear()*12+d.getUTCMonth(),mp:x[4],sell:x[5].concat(x[8]),buy:x[6],deal:x[7],id:[k,x[0],x[1]].join('|')})}
-  for(const b of B){const a=newest(b.sell),z=newest(b.buy),d=newest(b.deal);b.a=a;b.z=z;b.d=d;b.at=Math.max(...[a,z,d].map(q=>q?q[4]:-1));b.sig=b.id+JSON.stringify([a,z,d]);b.hay=[b.k,b.n,b.m,...[...b.sell,...b.buy,...b.deal].map(q=>q[2])].join(' ').toLowerCase()}}
+function build(){B=[];for(const s in S)for(const x of S[s]){const d=new Date(x[2]),k=K[+s.slice(1)];B.push({k,n:x[0],m:x[1],e:x[2],ym:d.getUTCFullYear()*12+d.getUTCMonth(),mp:x[4],sell:x[5].concat(x[8]),pure:x[5],iss:x[8],ten:x[3],al:x[9]||'',bi:x[10],buy:x[6],deal:x[7],id:[k,x[0],x[1]].join('|')})}
+  for(const b of B){const a=newest(b.sell),z=newest(b.buy),d=newest(b.deal);b.a=a;b.z=z;b.d=d;b.at=Math.max(...[a,z,d].map(q=>q?q[4]:-1));b.sig=b.id+JSON.stringify([a,z,d]);b.hay=[b.k,b.n,b.m,b.al,...[...b.sell,...b.buy,...b.deal].map(q=>q[2])].join(' ').toLowerCase()}}
 
 // ---- 고른 것 ----
 const D0=new Date(),CUR=D0.getFullYear()*12+D0.getMonth(),FAR=CUR+720,inR=(b,r)=>(r.a==null||b.ym>=r.a)&&(r.b==null||b.ym<=r.b),ymS=v=>v==null?'':String(Math.floor(v/12)).slice(2)+'.'+(v%12+1),rs=r=>r.a==null&&r.b==null?'':ymS(r.a)+'~'+ymS(r.b);
@@ -201,7 +224,7 @@ function row(b,base){ // 내 조건: 가장 최근 호가. 거래가 호가보�
   if(b.at>=base)r.classList.add('new');else if(b.at<now()-60)r.classList.add('old');r.append(n,p);r.onclick=()=>detail(b.id);return r;
 }
 // 팔자와 사자의 차이(bp). 금리끼리, 금리가 없으면 레벨끼리 잰다. 오래된 것, 발행·입찰, 확인할 것은 재지 않는다
-const lv=t=>{const m=/^(?:약 )?(?:(언더|오버) ([\d.]+)|민평)$/.exec(t);return m?(m[1]?(m[1]=='언더'?-1:1)*m[2]:0):null},gapOf=(a,z)=>{if(!a||!z||[a,z].some(q=>q[4]<now()-60||q[5]||q[6]))return null;const n=q=>/^[\d.]+$/.test(q[0])?q[0]*100:null,x=n(a),y=n(z),v=x!=null&&y!=null?y-x:x==null&&y==null&&lv(a[0])!=null&&lv(z[0])!=null?lv(z[0])-lv(a[0]):null;return v==null?null:Math.round(v*10)/10||0};
+const lv=t=>{const m=/^(?:약 )?(?:(언더|오버) ([\d.]+)|민평)$/.exec(t);return m?(m[1]?(m[1]=='언더'?-1:1)*m[2]:0):null},gapOf=(a,z,hot=now()-60)=>{if(!a||!z||[a,z].some(q=>q[4]<hot||q[5]||q[6]))return null;const n=q=>/^[\d.]+$/.test(q[0])?+q[0]:null,x=n(a),y=n(z),v=x!=null&&y!=null?(y-x)*100:x==null&&y==null&&lv(a[0])!=null&&lv(z[0])!=null?lv(z[0])-lv(a[0]):null;return v==null?null:Math.round(v*10)/10||0};
 function cell(q,c,deal,gap=null){if(!q)return el('span','no','대치 없음');const e=el('span',(deal?'w ':'')+(q[4]<now()-60?'od':'')+(gap!=null&&gap<=1?' hit':'')),f=flag(q);if(f)e.append(f);e.append(el('strong',c+cls(q),(deal?'거래 ':'')+q[0]));if(q[1])e.append(el('em',c,q[1]));if(q[6])e.append(el('em','chk','확인'));const s=el('small');if(gap!=null)s.append(el('i','gap',gap<0?-gap+'bp 겹침':gap+'bp 차'),' '+q[2].split(', ')[0]);else s.append(who(q[2])+' '+(q[5]=='정리'?'정리 글':hm(q[4])));e.append(s);return e}
 function row3(b,min,deal){ // 전체·거래: 1시간 안의 좋은 가격이 먼저
   const r=el('button','r3'),n=el('span'),hot=now()-60,f=a=>a.filter(q=>q[4]>=min).sort((x,y)=>(x[4]<hot)-(y[4]<hot))[0],d=b.deal.find(q=>q[4]>=min);n.append(name(b,9),el('small','',[b.m,sec.size!=1&&b.k].filter(Boolean).join(' · ')));r.append(n);
@@ -219,7 +242,7 @@ function group(a,min,deal){
 }
 const names=s=>{const k=K.filter(x=>s.has(x));return k.length>3?k.slice(0,2).join('·')+' 외 '+(k.length-2):k.join('·')},cond=()=>[names(my.k)||'모든 섹터',rs(my.r),my.s=='모두'?'':my.s].filter(Boolean).join(' ');
 function draw(){
-  const L=$('list'),y=L.scrollTop,t=$('ttl');let a;if(tab=='사용자'){$('fil').hidden=$('pill').hidden=true;t.replaceChildren(el('span','','사용자'));t.onclick=null;users.show(L);return}users.hide();$('fil').hidden=tab=='내 조건';$('win').hidden=tab=='거래';$('mt').textContent=rs(all)||'만기 전체';$('mt').className='fb'+(rs(all)?' on':'');$('pill').hidden=true;
+  const L=$('list'),y=L.scrollTop,t=$('ttl');let a;document.body.classList.toggle('us',tab=='사용자');if(WIDE.matches&&tab!='사용자'){users.hide();t.replaceChildren(el('span','','K-Bond'));t.onclick=null;PC.draw();return}if(tab=='사용자'){$('fil').hidden=$('pill').hidden=true;t.replaceChildren(el('span','','사용자'));t.onclick=null;users.show(L);return}users.hide();$('fil').hidden=tab=='내 조건';$('win').hidden=tab=='거래';$('mt').textContent=rs(all)||'만기 전체';$('mt').className='fb'+(rs(all)?' on':'');$('pill').hidden=true;
   if(tab=='내 조건'){
     const base=seen>mid()?Math.floor((seen-mid())/6e4):1e9;a=mineAll();const n=a.filter(b=>b.at>=base),o=a.filter(b=>b.at<base),was=shown;shown=new Set(a.map(b=>b.sig));if(a.length)looked=true;
     const R=b=>{const r=row(b,base);if(was?.size&&!was.has(b.sig))r.classList.add('pop');return r};L.replaceChildren(...n.length?[el('p','sec n','지난번 본 뒤 새로 나온 호가 '+n.length),...n.map(R)]:[],...o.length?[el('p','sec',base==1e9?'오늘 나온 호가 '+o.length+' · 최신순':n.length?'그 전에 나온 호가':'새로 나온 호가 없음'),...o.map(R)]:[]);
@@ -232,7 +255,7 @@ function draw(){
 }
 // 새 자료가 왔을 때. 내 조건에서 아래를 읽는 중이면 목록을 움직이지 않고 위에 알린다
 function show(){
-  tell();if(!dirty)return;dirty=false;build();if(first&&B.length){first=false;edit();return}if(open){detail(open);return}if(!$('sh').hidden)return;
+  tell();if(!dirty)return;dirty=false;build();if(WIDE.matches){if(tab!='사용자')draw();return}if(first&&B.length){first=false;edit();return}if(open){detail(open);return}if(!$('sh').hidden)return;
   if(tab=='내 조건'&&$('list').scrollTop>30&&shown){const n=mineAll().filter(b=>!shown.has(b.sig)).length;if(n){$('pill').textContent='새 호가 '+n+'개 ↑';$('pill').hidden=false}return}if(tab!='사용자')draw();
 }
 $('pill').onclick=()=>{$('list').scrollTop=0;draw()};$('list').addEventListener('scroll',()=>{if(!$('pill').hidden&&$('list').scrollTop<5)draw()},{passive:true});
@@ -264,9 +287,94 @@ function detail(id){ // 호가마다 바로 밑에 그 원문
 }
 const wide=new Set();let off2;async function copy(t){t=t.replace(/\s+/g,' ').trim();let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=el('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,t.length);ok=document.execCommand('copy');a.remove()}$('to').textContent=ok?'복사됨: '+t:'복사하지 못했습니다';$('to').hidden=false;clearTimeout(off2);off2=setTimeout(()=>$('to').hidden=true,1800)}
 
+// ---- PC 모드: 같은 주소를 넓은 화면에서 열면 여섯 칸으로 보여준다. 보는 규칙은 PC 대시보드(board.html)와 같다 ----
+const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
+  const TN=['3개월','6개월','9개월','1년','1.5년','2년','2.5년','3년','5년','10년','20년~'],UP=[.375,.625,.875,1.25,1.75,2.25,2.75,4,7.5,15,99],SO=['만기순','팔자 좋은 순','사자 좋은 순','최신순','거래순'],TS=['만기순','최근 거래순','언더 큰 순','오버 큰 순'],DAY=864e5;
+  const FIRST=['국고','시은','공사','캐피탈','CP/전단','CD'].map(k=>({k,ten:'전체',q:'',tags:[],s:SO[0],ts:TS[0]})),P=FIRST.map((p,i)=>{const v=load('kp-panes',[])?.[i]||{};return {...p,k:v.k=='전체'||K.includes(v.k)?v.k:p.k,ten:TN.includes(v.ten)?v.ten:'전체',q:typeof v.q=='string'?v.q:'',tags:Array.isArray(v.tags)?v.tags.filter(x=>typeof x=='string'):[],s:SO.includes(v.s)?v.s:SO[0],ts:TS.includes(v.ts)?v.ts:TS[0],open:null}});
+  const keep=()=>put('kp-panes',JSON.stringify(P.map(({k,ten,q,tags,s,ts})=>({k,ten,q,tags,s,ts}))));
+  let win=WN.some(x=>x[1]==get('kp-pwin'))?+get('kp-pwin'):0,on=false,codes=new Set();
+  // 종목마다 검색에 쓸 만기일과 만기 구간, 국고 종목번호
+  function ready(){const d=new Date(),t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());for(const b of B){if(b.bins)continue;const m=/^(\d\d)\.(\d{1,2})\.(\d{1,2})$/.exec(b.m),y=(b.e-t)/DAY/365;b.mat=m?[+m[1],+m[2],+m[3]]:null;b.bins=b.bi?b.bi.map(i=>TN[i]):[TN[Math.max(0,UP.findIndex(u=>y<=u))]];b.code=/국고|통안/.test(b.k)?(/\d+-\d+/.exec(b.n)||[''])[0]:'';if(b.iss.length)b.hay+=' 발행 '+b.iss.map(q=>q[5]).join(' ')}codes=new Set(B.map(b=>b.code).filter(Boolean))}
+  // 검색. 만기끼리는 하나만 맞아도 되고, 이름과는 함께 맞아야 한다. 구간은 27.3/27.6
+  const YM='(\\d\\d)\\.(\\d{1,2})(?:\\.(\\d{1,2}))?',SPAN=new RegExp('^'+YM+'[/~-](?:'+YM+'|\\d{0,2}\\.?)$'),joinR=s=>s.replace(/(\d\d\.\d{1,2}(?:\.\d{1,2})?)\s*([\/~-])\s*(?=\d\d\.\d)/g,'$1$2');
+  function due(b,w){const a=/^(\d\d)([\/.\-])(\d{0,2})(?:\2(\d{0,2}))?$/.exec(w),d=b.mat;return !!a&&!!d&&+a[1]==d[0]&&(!a[3]||(a[3]=='0'?d[1]<10:+a[3]==d[1]))&&(!a[4]||(a[4]=='0'?d[2]<10:+a[4]==d[2]))}
+  function within(b,w){const a=SPAN.exec(w);if(!a)return false;const at=(y,m,d,e)=>Date.UTC(2000+ +y,e&&!d?+m:m-1,d?+d:e?0:1);let p=[a[1],a[2],a[3]],q=a[4]!=null?[a[4],a[5],a[6]]:p;if(at(...p)>at(...q))[p,q]=[q,p];return b.e>=at(...p)&&b.e<at(...q,1)+DAY}
+  const isMat=w=>SPAN.test(w)||TN.includes(w)||/^\d\d[\/.]\d{0,2}([\/.]\d{0,2})?$/.test(w)||/^\d{1,2}-\d+(-\d*)?$/.test(w),isKind=w=>K.some(k=>k.toLowerCase()==w),matHit=(b,w)=>SPAN.test(w)?within(b,w):TN.includes(w)?b.bins.includes(w):due(b,w)||/^\d{1,2}-\d+$/.test(w)&&(b.code==w||!codes.has(w)&&b.code.startsWith(w));
+  function query(parts){const split=s=>joinR(s).trim().toLowerCase().replace(/\s*,\s*/g,',').split(/\s+/).map(x=>x.split(',').filter(Boolean).map(w=>w.replace(/^(\d\d[\/.]\d{1,2})월$/,'$1'))).filter(x=>x.length),gs=parts.map(split),all=gs.flat(2),mats=all.filter(isMat),kinds=all.filter(isKind),names=gs.map(g=>g.map(x=>x.filter(w=>!isMat(w)&&!isKind(w))).filter(x=>x.length)).filter(g=>g.length);
+    return {all,hit:b=>(!mats.length||mats.some(w=>matHit(b,w)))&&(!kinds.length||kinds.some(w=>b.hay.includes(w)))&&(!names.length||names.some(g=>g.every(x=>x.some(w=>b.hay.includes(w)))))}}
+  const terms=p=>[...p.tags,p.q.trim()].filter(Boolean),isNum=q=>/^[\d.]+$/.test(q[0]),shut=q=>q[5]=='마감',past=q=>q[5]=='지난',ids=q=>q[7]||[],isBid=q=>/:|일 /.test(q[0]),bidOn=q=>isBid(q)&&!shut(q),mvOf=q=>/^[↑↓]/.test(q[8]||q[1])?q[8]||q[1]:'';
+  // 레벨 글자를 숫자(bp)로. 언더는 -, 오버는 +
+  const spOf=q=>{const m=/(언더|오버|전일) ([+-]?[\d.]+)|민평/.exec(q[1]||(isNum(q)?'':q[0]));return m?(m[1]?(m[1]=='언더'?-m[2]:+m[2]):0):null};
+  function rowsOf(p){
+    const T=tab=='거래',qy=query(terms(p)),W=qy.all,any=W.length>0,hot=win?now()-win:-1,min=any?-1:hot,inKind=b=>p.k=='전체'||b.k==p.k,named=W.some(isKind),byName=W.some(w=>!/^\d\d[\/.]/.test(w)&&!(/^\d\d-/.test(w)&&![...codes].some(c=>c.startsWith(w)))),found=any?B.filter(qy.hit):[];
+    let l=any?(named?found:found.filter(inKind)):B.filter(b=>inKind(b)&&(p.ten=='전체'||b.bins.includes(p.ten)));p.wide=any&&(named||!l.length&&byName&&found.length>0);if(p.wide)l=found;
+    let key;if(T){l=l.filter(b=>b.deal.length).map(b=>({b,d:b.deal}));key=r=>{const q=r.d[0],v=spOf(q);return p.ts==TS[1]?(q[5]=='정리'?1e4-q[4]:-q[4]):p.ts==TS[0]?r.b.e:v==null?1e9:p.ts==TS[2]?v:-v}}
+    else{const f=a=>a.filter(q=>q[4]>=min||bidOn(q)).map(q=>[q,q[4]<hot&&!bidOn(q)]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+      l=l.map(b=>({b,a:f(b.pure),i:f(b.iss),z:f(b.buy),d:f(b.deal),hot})).filter(r=>r.a.length||r.i.length||r.z.length||r.d.length);
+      for(const r of l){r.done=r.d.some(q=>q[4]>=hot);if(!r.d.length)r.d=r.b.deal}
+      key=r=>{if(p.s==SO[0])return r.b.e;if(p.s==SO[4])return r.d.length?-Math.max(...r.d.map(q=>q[4])):0;if(p.s==SO[3])return -Math.max(...[...r.a,...r.i,...r.z,...r.d].map(q=>q[4]));const S=p.s==SO[1],q=S?r.a[0]||r.i[0]:r.z[0];if(!q||shut(q)&&!r.i.includes(q)||past(q))return 1e9;const v=/^C[PD]|예담/.test(r.b.k)?(isNum(q)?+q[0]:null):spOf(q);return v==null?1e8:(q[6]?1e6:0)+(S?-v:v)}}
+    return l.map(r=>[key(r),r]).sort((x,y)=>x[0]-y[0]||x[1].b.e-y[1].b.e||(x[1].b.n<y[1].b.n?-1:1)).map(x=>x[1]);
+  }
+  const val=(q,c)=>{const f=document.createDocumentFragment();f.append(el('strong',c+(isNum(q)?'':' w'),q[0]));if(q[1]&&!/^[↑↓]/.test(q[1]))f.append(el('em',c,q[1]));if(q[6])f.append(el('em','chk','확인'));return f},tag=q=>el('i','iss'+(shut(q)?' z':''),q[5]);
+  function side(a,c,hot,iss=[],gap=null){
+    const pub=iss.length&&(!a.length||shut(a[0])&&!shut(iss[0])),q=pub?iss[0]:a[0];if(!q)return el('span','c no','대치 없음');
+    const e=el('span','c'+(q[4]<hot&&!bidOn(q)?' old':'')+(shut(q)?' shut':'')+(past(q)?' past':'')+(gap!=null&&gap<=1?' hit':'')),m=el('small');if(pub||shut(q))e.append(tag(q));e.append(val(q,c));
+    if(!pub&&iss.length)m.append(tag(iss[0]),iss[0][0]+' · ');if(gap!=null)m.append(el('i','gap',gap<0?-gap+'bp 겹침':gap+'bp 차'),' · ');
+    if(mvOf(q))m.append(el('i','mv',mvOf(q)));m.append(past(q)?'지난 사자 · '+hm(q[4]):(pub&&/^잔량/.test(q[8])?q[8]+' · ':pub&&isBid(q)&&q[3]?qty(q[3])+' · ':'')+(gap!=null?q[2].split(', ')[0]:who(q[2]))+' · '+hm(q[4]));e.append(m);return e;
+  }
+  const set=q=>q[8]?[el('i','dgt','세트')]:[];
+  // 거래된 종목은 거래만 크게. 그 뒤에 나온 호가는 아래에 작게 적는다
+  function done(r){const a=r.d.filter(q=>q[4]>=r.hot),q=a[0],i=Math.max(-1,...ids(q)),after=z=>ids(z).length&&i>=0?ids(z).some(x=>x>=i):z[4]>q[4],e=el('span','c two'),m=el('small'),nx=[['팔자',r.a],['사자',r.z]].map(([s,l])=>{const z=l.find(z=>z[4]>=r.hot&&!shut(z)&&!past(z)&&after(z));return z&&(/관심$/.test(z[0])?z[0]:s+' '+z[0])}).filter(Boolean);
+    e.append(el('i','tag','거래'),val(q,'deal'),(m.append(...set(q),(q[5]=='정리'?'거래내역 ':'')+hm(q[4])+(a.length>1?' 외 '+(a.length-1)+'건':'')+(nx.length?' · 이후 '+nx.join(', '):'')),m));return e}
+  function last(r){const q=r.d[0],e=el('span','c'),m=el('small');e.append(val(q,'deal'));m.append(...set(q),q[5]=='정리'?el('i','dgt','정리'):hm(q[4])+' · ',who(q[2]));e.append(m);return e}
+  // 오늘 거래된 금리를 시간순으로. 정리 글은 거래 시각을 몰라 순서에 넣지 않는다
+  function path(r){
+    const a=r.d.filter(isNum),t=a.filter(q=>q[5]!='정리').reverse(),d=a.filter(q=>q[5]=='정리'),e=el('span','c'),h=el('span','path'),m=[];
+    if(t.length>1){t.slice(-3).forEach((q,i,z)=>{const far=z.length-i>2?'far':'';h.append(el(i==z.length-1?'b':'span',far,q[8]||q[0]));if(i<z.length-1)h.append(el('i',far,' → '))});
+      const f=t.every(q=>ids(q).length)?t.reduce((x,y)=>Math.min(...ids(y))<Math.min(...ids(x))?y:x):t[0],v=Math.round((t[t.length-1][0]-f[0])*1000)/10||0;m.push('처음보다 '+(v>0?'+':'')+v+'bp');if(t.length>2)m.push('금리 '+t.length+'개')}
+    else if(t.length||d.length==1){h.textContent='금리 하나';h.className+=' sb'}
+    if(!t.length&&d.length>1){h.textContent=d.slice(0,3).map(q=>q[0]).join(', ');m.push('순서 모름')}if(t.length&&d.length)m.push('정리 '+d.slice(0,2).map(q=>q[0]).join(', '));
+    e.append(h);if(m.length)e.append(el('small','',m.join(' · ')));return e}
+  // 펼치면 원문. 같은 글을 여럿이 보냈으면 한 번만 보여주고 보낸 사람을 모은다. 원문을 받지 않을 때는 호가를 모두 적는다
+  function more(r){
+    const m=el('div','more'),qs=[...(r.a||[]).map(q=>[q,'팔자','sell']),...(r.i||[]).map(q=>[q,'팔자','sell']),...(r.z||[]).map(q=>[q,'사자','buy']),...r.d.map(q=>[q,'거래','deal'])],G=new Map();
+    for(const [q] of qs)for(const i of ids(q)){const x=X['c'+Math.floor(i/200)]?.[i];if(!x)continue;const k=x[2].trim().replace(/\s+/g,' ');(G.get(k)||G.set(k,new Map()).get(k)).set(i,x)}
+    if(!G.size)for(const [q,s,c] of qs){const p=el('p');p.append(el('b',c,s+' '),q[0]+' '+q[1],el('small','',[q[2],qty(q[3]),q[5]=='정리'?'':hm(q[4])].filter(Boolean).join(' · ')));m.append(p)}
+    for(const v of [...G.values()].map(v=>[...v].sort((x,y)=>y[0]-x[0]).map(x=>x[1])).sort((x,y)=>y[0][1]-x[0][1])){const p=el('p','cp'),h=el('small'),go=x=>copy(x[0]+'('+hm(x[1])+') : '+x[2]);v.forEach((x,i)=>{const b=el('button','',x[0]+' '+hm(x[1]));b.onclick=e=>{e.stopPropagation();go(x)};h.append(i?' · ':'',b)});p.title='누르면 한 줄로 복사';p.onclick=()=>{if(!String(getSelection()))go(v[0])};p.append(h,el('span','src',v[0][2].trim().replace(/\s*\n\s*/g,'\n')));m.append(p)}
+    return m}
+  const quarter=(b,yr)=>{const d=new Date(b.e),y=d.getUTCFullYear();return y>new Date().getFullYear()+60?'만기 모름':yr?String(y).slice(2)+'년':String(y).slice(2)+'.'+(Math.floor(d.getUTCMonth()/3)*3+3)};
+  function fill(p){
+    const T=tab=='거래',any=terms(p).length>0,a=rowsOf(p),f=document.createDocumentFragment(),byMat=(T?p.ts:p.s)==SO[0],yr=p.k=='국고',cnt={};p.set.classList.toggle('any',any);p.set.classList.toggle('wide',!!p.wide);p.count.textContent=(p.wide?'전체 종류 ':'')+a.length+'종목'+(any&&!T?' · 오늘':'');
+    if(!a.length)f.append(el('p','none',!meta?'자료를 기다리는 중':!B.length?'오늘 자료가 아직 없습니다':T?'오늘 거래 없음':any||!win?'오늘 호가 없음':'최근 '+WN.find(x=>x[1]==win)[0]+' 호가 없음'));
+    if(byMat)for(const r of a){const k=quarter(r.b,yr);cnt[k]=(cnt[k]||0)+1}
+    for(const [j,r] of a.entries()){
+      const b=r.b,e=el('button','row'),n=el('span','n');e.title=b.n;e.dataset.key=b.id;n.append(el('b','',b.n),el('span','',(b.mat?b.m:b.m?(!T&&r.i.length?'만기일 미정':'종목 지정 없음'):b.ten?b.bins[0]||'':'')+(!T&&!r.done&&r.d[0]&&isNum(r.d[0])?' · 거래 '+r.d[0][0]:'')));e.append(n);
+      if(T)e.append(last(r),path(r));else if(r.done){e.classList.add('dl');e.append(done(r))}else{const x=r.a[0],y=r.z[0];e.append(side(r.a,'sell',r.hot,r.i),side(r.z,'buy',r.hot,[],gapOf(x,y,r.hot)))}
+      e.setAttribute('aria-expanded',p.open==b.id);e.onclick=()=>{p.open=p.open==b.id?null:b.id;fill(p)};f.append(e);if(p.open==b.id)f.append(more(r));
+      if(byMat){const k=quarter(b,yr);if(!a[j+1]||quarter(a[j+1].b,yr)!=k){const l=el('div','pl',k);l.append(el('small','',cnt[k]+'종목'));f.append(l)}}}
+    const y=p.rows.scrollTop,k=p.rows.contains(document.activeElement)&&document.activeElement.dataset.key;p.rows.replaceChildren(f);p.rows.scrollTop=y;if(k)[...p.rows.children].find(e=>e.dataset.key==k)?.focus({preventScroll:true})}
+  const sel=(c,label,items,go)=>{const s=el('select',c);s.setAttribute('aria-label',label);s.append(...items.map(([t,v])=>new Option(t,v)));s.onchange=()=>go(s.value);return s};
+  function make(){on=true;P.forEach((p,i)=>{
+    const box=el('section','pane'),set=p.set=el('div','set'),bag=el('div','bag'),h=el('div','head'),inp=el('input');box.setAttribute('aria-label',(i+1)+'번 화면');p.rows=el('div','rows');p.count=el('span');
+    const go=()=>{p.open=null;p.rows.scrollTop=0;fill(p);keep()},chips=()=>{bag.replaceChildren(...p.tags.map(w=>{const b=el('button','',w+' ×');b.setAttribute('aria-label',w+' 검색어 지우기');b.onclick=()=>{p.tags=p.tags.filter(x=>x!=w);chips();go();inp.focus()};return b}));bag.hidden=!p.tags.length;inp.placeholder=p.tags.length?'더 쓰고 Enter':'종목·만기 (28/10)'};
+    const add=()=>{const v=joinR(inp.value).trim();if(!v)return;const w=v.split(/[\s,]+/).filter(Boolean);p.tags=[...new Set([...p.tags,...(w.every(isMat)?w:[v])])];p.q=inp.value='';chips();go()};
+    inp.type='search';inp.autocomplete='off';inp.setAttribute('aria-label',(i+1)+'번 화면 종목·만기 검색');inp.title='구간은 27.3/27.6처럼 씁니다. 쓰고 Enter를 누르면 쌓입니다';inp.oninput=()=>{p.q=inp.value;go()};
+    let wait=false;inp.onkeydown=e=>{if(e.key=='Enter'||e.keyCode==13){if(e.isComposing)wait=true;else{e.preventDefault();add()}}else if(e.key=='Backspace'&&!inp.value&&p.tags.length&&!e.repeat){p.tags=p.tags.slice(0,-1);chips();go()}};inp.oncompositionend=()=>{if(wait){wait=false;setTimeout(add)}}; // 한글을 조합하는 중의 Enter는 글자가 완성된 뒤 넣는다
+    const k=sel('k','종류',[['전체 종류','전체'],...K.map(x=>[x,x])],v=>{p.k=v;go()}),t=sel('t','만기',[['전체 만기','전체'],...TN.map(x=>[x,x])],v=>{p.q=inp.value='';p.tags=[];chips();p.ten=v;go()}),s=sel('s','정렬',[],v=>{p[tab=='거래'?'ts':'s']=v;go()});set.append(k,t,inp,s);
+    p.show=()=>{const T=tab=='거래';k.value=p.k;t.value=p.ten;inp.value=p.q;s.replaceChildren(...(T?TS:SO).map(x=>new Option(x)));s.value=T?p.ts:p.s;h.replaceChildren(p.count,...T?[el('span','deal','마지막 거래'),el('span','','오늘 거래된 금리')]:[el('span','sell','팔자'),el('span','buy','사자')]);chips();p.open=null;p.rows.scrollTop=0;fill(p)};
+    box.append(set,bag,h,p.rows);$('grid').append(box)});
+    $('pw').append(...WN.map(([t,v])=>new Option(v?'최근 '+t:t,v)));$('pw').value=win;$('pw').onchange=()=>{win=+$('pw').value;put('kp-pwin',win);P.forEach(fill)};$('pr').onclick=()=>{P.forEach((p,i)=>{Object.assign(p,FIRST[i],{tags:[]});p.show()});keep()}}
+  let was='';
+  function draw(){ // 원문을 끌어서 고르는 동안에는 다시 그리지 않는다
+    const s=getSelection();if(on&&was==tab&&String(s)&&s.anchorNode?.parentElement?.closest('#grid .rows'))return;ready();$('pw').hidden=tab=='거래';if(!on)make();if(was!=tab){was=tab;P.forEach(p=>p.show())}else P.forEach(fill)}
+  const tabsUp=me=>{$('pv').replaceChildren(...['호가','거래',...me?['사용자']:[]].map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==(tab=='거래'||tab=='사용자'?tab:'호가'));if(k=='사용자')b.dataset.n=waiting||'';b.onclick=()=>go(k=='호가'?'전체':k);return b}))};
+  return {draw,tabsUp};
+})();
+const go=k=>{tab=k;tabs();draw();$('list').scrollTop=0;if(k=='사용자')users.load()},wideUp=()=>{document.body.classList.toggle('pc',WIDE.matches);if(WIDE.matches&&!$('sh').hidden){open=null;$('sh').hidden=$('dim').hidden=true}};wideUp();for(const [o,e] of [[WIDE,'change'],[window,'resize']])o.addEventListener(e,()=>{if(document.body.classList.contains('pc')!=WIDE.matches){wideUp();tabs();draw()}});
+
 // ---- 누르는 곳 ----
 function tagsUp(){$('tags').replaceChildren(...tags.map(w=>{const b=el('button','',w+' ×');b.setAttribute('aria-label',w+' 지우기');b.onclick=()=>{tags=tags.filter(x=>x!=w);tagsUp()};return b}));$('tags').hidden=!tags.length;$('q').placeholder=tags.length?'더 쓰고 Enter':'종목·만기 (28/10)';draw();$('list').scrollTop=0}
-const tabs=()=>{const me=!!get('kp-rt')&&isOwner();if(!me&&tab=='사용자'){tab='내 조건';draw()}$('nav').className=me?'four':'';$('nav').replaceChildren(...['내 조건','전체','거래',...me?['사용자']:[]].map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==tab);if(k=='사용자')b.dataset.n=waiting||'';b.onclick=()=>{tab=k;tabs();draw();$('list').scrollTop=0;if(k=='사용자')users.load()};return b}))};
+const tabs=()=>{const me=!!get('kp-rt')&&isOwner();if(!me&&tab=='사용자'){tab='내 조건';draw()}PC.tabsUp(me);$('nav').className=me?'four':'';$('nav').replaceChildren(...['내 조건','전체','거래',...me?['사용자']:[]].map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==tab);if(k=='사용자')b.dataset.n=waiting||'';b.onclick=()=>go(k);return b}))};
 $('ff').onsubmit=e=>{e.preventDefault();const w=$('q').value.trim().toLowerCase();if(!w)return;if(!tags.includes(w))tags.push(w);$('q').value='';tagsUp()};$('q').oninput=()=>{draw();$('list').scrollTop=0};$('mt').onclick=mat;$('dim').onclick=shut;addEventListener('keydown',e=>e.key=='Escape'&&!$('sh').hidden&&shut());
 $('win').append(...WN.map(x=>new Option(x[0])));$('win').selectedIndex=Math.max(0,WN.findIndex(x=>x[1]==get('kp-win')));$('win').onchange=()=>{put('kp-win',WN[$('win').selectedIndex][1]);draw();$('list').scrollTop=0};
 const th=t=>{document.documentElement.dataset.theme=t;put('kp-theme',t)};$('th').onclick=()=>th(document.documentElement.dataset.theme=='dark'?'light':'dark');th(get('kp-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));
