@@ -69,6 +69,8 @@ nav{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));t
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const K=['국고','통안','특은','시은','공사','카드','캐피탈','회사채','CP/전단','예담','CD'],WN=[['오늘 전체',0],['1시간',60],['30분',30],['10분',10]];
 const cfg=location.hash.slice(1).split('~'),API=cfg[0],DB=/^[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(cfg[1])?'https://'+cfg[1]:'',U8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+// 주소의 네 번째 값은 자료 주인. 보기 전용 계정으로 로그인해도 주인의 자료를 본다
+const owner=()=>/^[\w-]{10,}$/.test(cfg[3]||'')?cfg[3]:get('kp-uid'),DENY='이 계정은 아직 볼 수 있게 허락되지 않았습니다';
 let open=null,dirty=false,S={},X={},meta=null,es=null,tok='',till=0,again=0;
 
 // ---- 받기 ----
@@ -87,11 +89,11 @@ async function apply(path,v){
 }
 async function listen(){
   clearTimeout(again);es?.close();es=null;if(document.hidden)return;
-  try{const t=await token();if(document.hidden)return;const e=es=new EventSource(DB+'/b/'+get('kp-uid')+'.json?auth='+t);
-    e.addEventListener('put',x=>{const d=JSON.parse(x.data);take(d.path,d.data).then(show)});
+  try{const t=await token();if(document.hidden)return;const e=es=new EventSource(DB+'/b/'+owner()+'.json?auth='+t);let got=0;
+    e.addEventListener('put',x=>{got=1;if(err==DENY)err='';const d=JSON.parse(x.data);take(d.path,d.data).then(show)});
     e.addEventListener('patch',x=>{const d=JSON.parse(x.data);for(const k in d.data)take(d.path+'/'+k,d.data[k]);Q.then(show)});
     e.addEventListener('auth_revoked',()=>{till=0;listen()});e.addEventListener('cancel',()=>note('저장소가 거절했습니다. 규칙을 확인해 주세요'));
-    e.onerror=()=>{if(es!=e)return;e.close();es=null;till=Math.min(till,Date.now()+6e4);again=setTimeout(listen,3000)};
+    e.onerror=()=>{if(es!=e)return;e.close();es=null;till=Math.min(till,Date.now()+6e4);again=setTimeout(listen,got?3000:8000);if(!got)call(DB+'/b/'+owner()+'/m.json?auth='+t).then(()=>{},x=>{if(x.auth)note(DENY)})};
   }catch(e){if(e.auth){put('kp-rt',null);lock('다시 로그인해 주세요')}else again=setTimeout(listen,4000)}
 }
 let err='';const note=t=>{err=t;tell()};
