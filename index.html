@@ -78,7 +78,10 @@ body:not(.pc) .pc1{display:none!important}
 #grid .more{background:var(--up);border:1px solid var(--edge);border-top:0;border-radius:0 0 9px 9px;margin-bottom:3px;padding:6px 12px 8px;font-size:13px}#grid .more p{padding:5px 0}#grid .more p+p{border-top:1px solid var(--line)}#grid .more small{display:block;color:var(--sub);font-size:12px}#grid .more .src{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:12em;overflow-y:auto}#grid .cp{cursor:pointer}#grid .cp:hover .src{text-decoration:underline;text-decoration-color:var(--sub);text-underline-offset:3px}#grid .more small button:hover{color:var(--ink);text-decoration:underline}#grid .none{padding:34px 12px}
 @container(max-width:440px){#grid .set{gap:4px;padding:8px 8px 5px}#grid .set :is(select,input){padding:7px 4px;font-size:13px}#grid .set .s{width:66px;font-size:12px}#grid .head{padding-left:17px}#grid .rows{padding-left:7px}#grid .row{padding-left:9px}#grid .c{padding-inline:4px}#grid .head span+span{padding-left:4px}#grid .n b{font-size:13px}#grid .c strong{font-size:14px}#grid .c em{font-size:10.5px;margin-left:3px;letter-spacing:-.6px}#grid .c .w{font-size:13px}#grid :is(.c small,.n span){font-size:10.5px;letter-spacing:-.3px}#grid .iss{font-size:10px;padding:0 2px;margin-right:3px;letter-spacing:-.5px}#grid .path{font-size:12.5px;letter-spacing:-.3px}}
 @container(max-width:520px){#grid .path .far{display:none}}
-@media(max-width:1000px) and (min-height:640px){#grid{grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr))}}
+/* 칸 수와 크기 (2026-12-31 사용자 승인): PC 대시보드와 같다 */
+.pc #cols{position:relative;margin-left:auto}.pc #cols+#pr{margin-left:0}.us #cols,.sbx #cols{display:none!important}#cols>button{padding:6px 12px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);border-top-color:var(--top);white-space:nowrap;font-size:13px;cursor:pointer}#cols>div{position:absolute;right:0;top:calc(100% + 6px);z-index:6;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px;box-shadow:0 8px 26px var(--shade);color:var(--ink);font-size:13px}#cols>div[hidden]{display:none}
+.cpk{display:grid;grid-template-columns:repeat(4,36px);gap:5px;margin:8px 0 10px}.cpk button{height:26px;border:1px solid var(--sub);border-radius:5px;cursor:pointer}.cpk button.on{background:var(--buy);border-color:var(--buy)}#cols .ev{width:100%;text-align:center;background:var(--up);border-radius:8px;padding:6px;cursor:pointer}
+#grid .pane.off{display:none}.gbar{position:relative;z-index:2;touch-action:none;border-radius:5px}.gbar.v{justify-self:end;width:10px;margin-right:-10px;cursor:col-resize}.gbar.h{align-self:end;height:10px;margin-bottom:-10px;cursor:row-resize}.gbar:hover,.gbar:focus-visible,.gbar.go{background:var(--buy);opacity:.55}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
 /* 통계·브로커: 주인에게만. PC에서는 대시보드와 같고, 핸드폰에서는 한 번에 하나씩 본다 */
 #stat,#broker,#sub,#ub{display:none}body[data-view=통계] #stat{display:grid}body[data-view=브로커] #broker{display:block}.sbx :is(#grid,#list,#fil,#pill,#pw,#pr){display:none!important}.pc.sbx #th{margin-left:auto}
@@ -107,7 +110,7 @@ body:not(.pc) #broker #b-one{display:none}body:not(.pc) #broker.see #b-one{displ
 :root{--note:#3a3420}:root[data-theme=light]{--note:#fff0c2}
 #ban{margin:2px 10px 8px;background:var(--note);border:1px solid var(--goldb);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex:none;max-height:40%;overflow-y:auto;animation:dn .3s}.pc #ban{margin:10px 14px 0}#ban div{flex:1;min-width:0}#ban small{color:var(--deal);font-weight:700;font-size:12px}#ban p{overflow-wrap:anywhere;white-space:pre-line;font-size:14.5px}#ban button{border-radius:10px;background:var(--deal);color:var(--bg);font-weight:700;padding:9px 13px;font-size:14px;white-space:nowrap}@keyframes dn{from{opacity:0;transform:translateY(-10px)}}
 #alm{position:absolute;inset:0;z-index:8;background:#000b;display:grid;place-items:center;padding:22px;overflow-y:auto}#alm>div{width:100%;max-width:440px;background:var(--card);border:2px solid var(--sell);border-radius:24px;padding:22px 18px 18px;text-align:center;animation:alm 1s ease-in-out 5}#alm small{color:var(--sell);font-weight:700;font-size:14px}#alm p{font-size:20px;font-weight:700;margin:10px 0 18px;overflow-wrap:anywhere;white-space:pre-line;line-height:1.4}#alm button{width:100%;text-align:center;border-radius:14px;padding:14px;font-weight:700;background:var(--sell);color:var(--bg)}@keyframes alm{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--sell) 38%,transparent)}}@media(prefers-reduced-motion:reduce){#ban,#alm>div{animation:none}}</style></head><body>
-<div id="ph"><header><button id="ttl"></button><span id="pv" class="pc1" role="group" aria-label="화면 종류"></span><select id="pw" class="pc1" aria-label="표시 시간"></select><button id="ub" hidden>사용자</button><i id="dot"></i><span id="ago">연결 중</span><button id="pr" class="pc1" title="여섯 칸을 처음 모양으로 되돌립니다">초기화</button><button id="th" aria-label="밝기 바꾸기">◐</button></header><p id="off" role="status" hidden></p><p id="fake" hidden>시험용 가짜 자료입니다</p><div id="ban" role="status" hidden></div>
+<div id="ph"><header><button id="ttl"></button><span id="pv" class="pc1" role="group" aria-label="화면 종류"></span><select id="pw" class="pc1" aria-label="표시 시간"></select><button id="ub" hidden>사용자</button><i id="dot"></i><span id="ago">연결 중</span><span id="cols" class="pc1"></span><button id="pr" class="pc1" title="칸 수와 종류를 처음 모양으로 되돌립니다">초기화</button><button id="th" aria-label="밝기 바꾸기">◐</button></header><p id="off" role="status" hidden></p><p id="fake" hidden>시험용 가짜 자료입니다</p><div id="ban" role="status" hidden></div>
 <div id="fil" hidden><div id="tags" hidden></div><form class="f" id="ff"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="종목·만기 (28/10)" aria-label="종목, 만기, 이름 검색"><button id="mt" type="button" class="fb"></button><select id="win" aria-label="표시 시간"></select></form><div id="bar"></div></div>
 <main id="grid" class="pc1"></main><div id="list"></div><button id="pill" hidden></button>
 <div id="sub"></div><main id="stat"></main><main id="broker"></main><nav id="nav"></nav>
@@ -377,7 +380,7 @@ const wide=new Set();let off2;async function copy(t){t=t.replace(/\s+/g,' ').tri
 // ---- PC 모드: 같은 주소를 넓은 화면에서 열면 여섯 칸으로 보여준다. 보는 규칙은 PC 대시보드(board.html)와 같다 ----
 const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
   const TN=['3개월','6개월','9개월','1년','1.5년','2년','2.5년','3년','5년','10년','20년~'],UP=[.375,.625,.875,1.25,1.75,2.25,2.75,4,7.5,15,99],SO=['만기순','팔자 좋은 순','사자 좋은 순','최신순','거래순'],TS=['만기순','최근 거래순','언더 큰 순','오버 큰 순'],DAY=864e5;
-  const FIRST=['국고','시은','공사','캐피탈','CP/전단','CD'].map(k=>({k,ten:'전체',q:'',tags:[],s:SO[0],ts:TS[0]})),P=FIRST.map((p,i)=>{const v=load('kp-panes',[])?.[i]||{};return {...p,k:v.k=='전체'||K.includes(v.k)?v.k:p.k,ten:TN.includes(v.ten)?v.ten:'전체',q:typeof v.q=='string'?v.q:'',tags:Array.isArray(v.tags)?v.tags.filter(x=>typeof x=='string'):[],s:SO.includes(v.s)?v.s:SO[0],ts:TS.includes(v.ts)?v.ts:TS[0],open:null}});
+  const FIRST=['국고','시은','공사','캐피탈','CP/전단','CD','예담','특은','회사채','카드','통안','전체','전체','전체','전체','전체'].map(k=>({k,ten:'전체',q:'',tags:[],s:SO[0],ts:TS[0]})),P=FIRST.map((p,i)=>{const v=load('kp-panes',[])?.[i]||{};return {...p,k:v.k=='전체'||K.includes(v.k)?v.k:p.k,ten:TN.includes(v.ten)?v.ten:'전체',q:typeof v.q=='string'?v.q:'',tags:Array.isArray(v.tags)?v.tags.filter(x=>typeof x=='string'):[],s:SO.includes(v.s)?v.s:SO[0],ts:TS.includes(v.ts)?v.ts:TS[0],open:null}});
   const keep=()=>put('kp-panes',JSON.stringify(P.map(({k,ten,q,tags,s,ts})=>({k,ten,q,tags,s,ts}))));
   let win=WN.some(x=>x[1]==get('kp-pwin'))?+get('kp-pwin'):0,on=false,codes=new Set();
   // 종목마다 검색에 쓸 만기일과 만기 구간, 국고 종목번호
@@ -432,6 +435,7 @@ const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
     return m}
   const quarter=(b,yr)=>{const d=new Date(b.e),y=d.getUTCFullYear();return y>new Date().getFullYear()+60?'만기 모름':yr?String(y).slice(2)+'년':String(y).slice(2)+'.'+(Math.floor(d.getUTCMonth()/3)*3+3)};
   function fill(p){
+    if(P.indexOf(p)>=shown())return;
     const T=tab=='거래',any=terms(p).length>0,a=rowsOf(p),f=document.createDocumentFragment(),byMat=(T?p.ts:p.s)==SO[0],yr=p.k=='국고',cnt={};p.set.classList.toggle('any',any);p.set.classList.toggle('wide',!!p.wide);p.count.textContent=(p.wide?'전체 종류 ':'')+a.length+'종목'+(any&&!T?' · 오늘':'');
     if(!a.length)f.append(el('p','none',!meta?'자료를 기다리는 중':!B.length?'오늘 자료가 아직 없습니다':T?'오늘 거래 없음':any||!win?'오늘 호가 없음':'최근 '+WN.find(x=>x[1]==win)[0]+' 호가 없음'));
     if(byMat)for(const r of a){const k=quarter(r.b,yr);cnt[k]=(cnt[k]||0)+1}
@@ -442,8 +446,30 @@ const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
       if(byMat){const k=quarter(b,yr);if(!a[j+1]||quarter(a[j+1].b,yr)!=k){const l=el('div','pl',k);l.append(el('small','',cnt[k]+'종목'));f.append(l)}}}
     const y=p.rows.scrollTop,k=p.rows.contains(document.activeElement)&&document.activeElement.dataset.key;p.rows.replaceChildren(f);p.rows.scrollTop=y;if(k)[...p.rows.children].find(e=>e.dataset.key==k)?.focus({preventScroll:true})}
   const sel=(c,label,items,go)=>{const s=el('select',c);s.setAttribute('aria-label',label);s.append(...items.map(([t,v])=>new Option(t,v)));s.onchange=()=>go(s.value);return s};
+  // 칸은 늘 16개를 두고 앞에서부터 가로×세로만큼만 보인다. 고른 적이 없으면 좁은 창은 2×3, 넓은 창은 3×2
+  const LOW=matchMedia('(max-width:1000px) and (min-height:640px)'),line=a=>Array.isArray(a)&&a.length>0&&a.length<5&&a.every(v=>v>0&&v<100);let GX,GY,own=false;const shown=()=>GX.length*GY.length,basic=()=>{own=false;GX=Array(LOW.matches?2:3).fill(1);GY=Array(LOW.matches?3:2).fill(1)};
+  {const g=load('kp-grid',null);if(line(g?.x)&&line(g?.y)){GX=g.x;GY=g.y;own=true}else basic()}
+  const bars=[],keepG=()=>{own=true;put('kp-grid',JSON.stringify({x:GX,y:GY}))},sizes=()=>$('grid').style.gridTemplate=[GY,GX].map(a=>a.map(v=>`minmax(0,${v}fr)`).join(' ')).join('/');
+  function gbar(A,i,v){
+    const e=el('div','gbar '+(v?'v':'h'));e.tabIndex=0;e.setAttribute('role','separator');e.setAttribute('aria-orientation',v?'vertical':'horizontal');e.setAttribute('aria-label',(i+1)+(v?'번째 세로줄':'번째 가로줄')+' 크기 조절');e.title='끌어서 크기를 바꿉니다';
+    e.style[v?'gridColumn':'gridRow']=i+1;e.style[v?'gridRow':'gridColumn']='1/-1';
+    const px=()=>{const b=$('grid').getBoundingClientRect(),all=(v?b.width-28:b.height-24)-10*(A.length-1);return all/A.reduce((a,b)=>a+b)},set=n=>{const s=A[i]+A[i+1],lo=Math.min(s/2,(v?230:120)/px());A[i]=Math.min(s-lo,Math.max(lo,n));A[i+1]=s-A[i];sizes()};
+    e.onpointerdown=d=>{if(d.button)return;d.preventDefault();e.setPointerCapture(d.pointerId);e.classList.add('go');const at=v?d.clientX:d.clientY,a0=A[i],k=px();e.onpointermove=m=>set(a0+((v?m.clientX:m.clientY)-at)/k);e.onpointerup=e.onpointercancel=()=>{e.onpointermove=e.onpointerup=e.onpointercancel=null;e.classList.remove('go');keepG()}};
+    e.onkeydown=k=>{const d={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[k.key];if(d){k.preventDefault();set(A[i]+d*20/px());keepG()}};$('grid').append(e);bars.push(e);
+  }
+  function layout(){
+    const c=GX.length;P.forEach((p,i)=>{const off=i>=shown(),was=p.box.classList.contains('off');p.box.classList.toggle('off',off);if(!off){p.box.style.gridArea=(Math.floor(i/c)+1)+'/'+(i%c+1);if(was)fill(p)}});
+    for(const b of bars.splice(0))b.remove();for(let i=0;i<c-1;i++)gbar(GX,i,1);for(let i=0;i<GY.length-1;i++)gbar(GY,i,0);sizes();$('cols').firstChild.textContent=`칸 ${c}×${GY.length}`;
+  }
+  function picker(){ // 표를 넣을 때처럼 칸 수를 고르는 판
+    const b=el('button'),box=el('div'),say=el('div'),pk=el('div','cpk'),ev=el('button','ev','크기 똑같이'),mark=(c,r)=>{say.textContent=`가로 ${c} × 세로 ${r}`;for(const k of pk.children)k.classList.toggle('on',k.c<=c&&k.r<=r)},now=()=>mark(GX.length,GY.length),shut=()=>{box.hidden=true;b.setAttribute('aria-expanded',false)},pickG=(c,r)=>{GX=Array(c).fill(1);GY=Array(r).fill(1);keepG();now();layout()};
+    for(let r=1;r<5;r++)for(let c=1;c<5;c++){const k=el('button');k.c=c;k.r=r;k.setAttribute('aria-label',`가로 ${c} 세로 ${r}`);k.onmouseenter=k.onfocus=()=>mark(c,r);k.onclick=()=>{pickG(c,r);shut();b.focus()};pk.append(k)}
+    pk.onmouseleave=now;ev.onclick=()=>pickG(GX.length,GY.length);b.title='칸 수를 고릅니다';b.setAttribute('aria-expanded',false);b.onclick=()=>{box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden);now()};
+    box.hidden=true;box.append(say,pk,ev);$('cols').append(b,box);addEventListener('pointerdown',e=>{if(!$('cols').contains(e.target))shut()});$('cols').onkeydown=e=>{if(e.key=='Escape'&&!box.hidden){shut();b.focus()}};
+    LOW.addEventListener('change',()=>{if(!own){basic();layout()}});
+  }
   function make(){on=true;P.forEach((p,i)=>{
-    const box=el('section','pane'),set=p.set=el('div','set'),bag=el('div','bag'),h=el('div','head'),inp=el('input');box.setAttribute('aria-label',(i+1)+'번 화면');p.rows=el('div','rows');p.count=el('span');
+    const box=p.box=el('section','pane'),set=p.set=el('div','set'),bag=el('div','bag'),h=el('div','head'),inp=el('input');box.setAttribute('aria-label',(i+1)+'번 화면');p.rows=el('div','rows');p.count=el('span');
     const go=()=>{p.open=null;p.rows.scrollTop=0;fill(p);keep()},chips=()=>{bag.replaceChildren(...p.tags.map(w=>{const b=el('button','',w+' ×');b.setAttribute('aria-label',w+' 검색어 지우기');b.onclick=()=>{p.tags=p.tags.filter(x=>x!=w);chips();go();inp.focus()};return b}));bag.hidden=!p.tags.length;inp.placeholder=p.tags.length?'더 쓰고 Enter':'종목·만기 (28/10)'};
     const add=()=>{const v=joinR(inp.value).trim();if(!v)return;const w=v.split(/[\s,]+/).filter(Boolean);p.tags=[...new Set([...p.tags,...(w.every(isMat)?w:[v])])];p.q=inp.value='';chips();go()};
     inp.type='search';inp.autocomplete='off';inp.setAttribute('aria-label',(i+1)+'번 화면 종목·만기 검색');inp.title='구간은 27.3/27.6처럼 씁니다. 쓰고 Enter를 누르면 쌓입니다';inp.oninput=()=>{p.q=inp.value;go()};
@@ -451,7 +477,7 @@ const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
     const k=sel('k','종류',[['전체 종류','전체'],...K.map(x=>[x,x])],v=>{p.k=v;go()}),t=sel('t','만기',[['전체 만기','전체'],...TN.map(x=>[x,x])],v=>{p.q=inp.value='';p.tags=[];chips();p.ten=v;go()}),s=sel('s','정렬',[],v=>{p[tab=='거래'?'ts':'s']=v;go()});set.append(k,t,inp,s);
     p.show=()=>{const T=tab=='거래';k.value=p.k;t.value=p.ten;inp.value=p.q;s.replaceChildren(...(T?TS:SO).map(x=>new Option(x)));s.value=T?p.ts:p.s;h.replaceChildren(p.count,...T?[el('span','deal','마지막 거래'),el('span','','오늘 거래된 금리')]:[el('span','sell','팔자'),el('span','buy','사자')]);chips();p.open=null;p.rows.scrollTop=0;fill(p)};
     box.append(set,bag,h,p.rows);$('grid').append(box)});
-    $('pw').append(...WN.map(([t,v])=>new Option(v?'최근 '+t:t,v)));$('pw').value=win;$('pw').onchange=()=>{win=+$('pw').value;put('kp-pwin',win);P.forEach(fill)};$('pr').onclick=()=>{P.forEach((p,i)=>{Object.assign(p,FIRST[i],{tags:[]});p.show()});keep()}}
+    picker();layout();$('pw').append(...WN.map(([t,v])=>new Option(v?'최근 '+t:t,v)));$('pw').value=win;$('pw').onchange=()=>{win=+$('pw').value;put('kp-pwin',win);P.forEach(fill)};$('pr').onclick=()=>{put('kp-grid',null);basic();layout();P.forEach((p,i)=>{Object.assign(p,FIRST[i],{tags:[]});p.show()});keep()}}
   let was='';
   function draw(){ // 원문을 끌어서 고르는 동안에는 다시 그리지 않는다
     const s=getSelection();if(on&&was==tab&&String(s)&&s.anchorNode?.parentElement?.closest('#grid .rows'))return;ready();$('pw').hidden=tab=='거래';if(!on)make();if(was!=tab){was=tab;P.forEach(p=>p.show())}else P.forEach(fill)}
