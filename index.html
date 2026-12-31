@@ -101,7 +101,7 @@ body:not(.pc) #broker #b-grid{flex:none;grid-template-columns:44px repeat(6,minm
 body:not(.pc) #broker .rk{height:44px;grid-template-columns:20px 26px 62px minmax(30px,1fr) 28px;gap:0 9px;padding:0 4px}body:not(.pc) #broker #b-hd,body:not(.pc) #broker .tx{display:none}body:not(.pc) #broker #b-rows{overflow:visible}
 body:not(.pc) #broker #b-one{display:none}body:not(.pc) #broker.see #b-one{display:flex;position:absolute;left:8px;right:8px;bottom:8px;max-height:82%;z-index:6;overflow-y:auto!important;padding:18px 16px 20px}#b-x{display:none}body:not(.pc) #broker.see #b-x{display:block;position:absolute;inset:0;background:#000a;z-index:5;width:100%}body:not(.pc) #broker{position:static}
 /* 거래나 새 금리가 나오면 세 번 깜빡인다 (2026-12-30 사용자 승인): 거래는 줄 전체 금색, 팔자·사자는 그 칸만 */
-.ft,.fs,.fz{position:relative;isolation:isolate}.fs,.fz{border-radius:7px}:is(.ft,.fs,.fz)::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;background:var(--fx);animation:blink .57s ease-in-out var(--fd,0s) 3}@keyframes blink{50%{opacity:.95}}
+.ft,.fs,.fz{position:relative;isolation:isolate}.fs,.fz{border-radius:7px}:is(.ft,.fs,.fz)::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;background:var(--fx);animation:blink .57s ease-in-out var(--fd,0s) 5}@keyframes blink{50%{opacity:.95}}
 .ft{--fx:#a67c12}.fs{--fx:#c23b46}.fz{--fx:#2b6fd1}:root[data-theme=light] .ft{--fx:#ffd873}:root[data-theme=light] .fs{--fx:#ffb9b9}:root[data-theme=light] .fz{--fx:#b3d4ff}@media(prefers-reduced-motion:reduce){@keyframes blink{0%,99%{opacity:.5}}}
 /* 관리자가 보낸 알림 (2026-12-30 사용자 승인): 공지는 위쪽 띠, 알람은 가운데 큰 창과 소리 */
 :root{--note:#3a3420}:root[data-theme=light]{--note:#fff0c2}
@@ -280,7 +280,7 @@ const hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),mid=()=>{const d=n
 const who=w=>{const a=w.split(', ');return a[0]+(a.length>1?' 외 '+(a.length-1)+'명':'')},newest=a=>a.reduce((x,y)=>!x||y[4]>x[4]?y:x,null);
 // 깜빡임: 새 자료와 바로 앞 자료에서 맨 앞에 보이는 금리를 같은 시각 기준으로 견준다. 그래서 정렬·검색·새로고침이나 시간이 지나 내려간 것에는 켜지지 않는다
 // 같은 금리의 거래는 3분이 지나 다시 나왔을 때만 새 거래로 본다(파는 쪽과 사는 쪽이 같은 거래를 따로 올린다). 한꺼번에 15종목 넘게 바뀌면 밀린 자료가 들어온 것이라 켜지 않는다
-const FLASH=new Map(),BLINK=1710;
+const FLASH=new Map(),BLINK=2850;
 function flash(list){if(!list.length||list.length>15)return;const t=Date.now();for(const [id,o,n] of list){const e=FLASH.get(id)||{};if(n.t&&(n.t!=o.t||n.at>o.at+n.gap))e.t=t;else{if(n.s&&n.s!=o.s)e.s=t;if(n.z&&n.z!=o.z)e.z=t}FLASH.set(id,e)}}
 function lit(e,id,k){const t=FLASH.get(id)?.[k],d=Date.now()-t;if(e&&t&&d<BLINK){e.classList.add('f'+k);e.style.setProperty('--fd',-d+'ms')}}
 function face(b){
