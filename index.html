@@ -49,7 +49,7 @@ header{border:0;padding-bottom:6px}#ttl{font-size:18px;letter-spacing:-.02em}
 #fil{border:0;display:flex;flex-direction:column}#bar{order:1;padding:2px 14px 8px}#fil .f{order:2;padding:0 14px 8px}#tags{order:3;padding:0 14px 8px}.chip{padding:7px 13px;font-size:14px}.chip[aria-pressed=true]{border-color:transparent}
 #list{padding:0 10px calc(92px + env(safe-area-inset-bottom))}
 .r,.r3{border-radius:12px;margin-bottom:5px;min-height:47px}.r{padding:3px 12px 3px 13px}.r3{padding:3px 4px 3px 13px;gap:0 2px;contain-intrinsic-size:auto 47px}.r3>span{min-width:0;padding:2px 4px}.r3,.g{grid-template-columns:minmax(0,.96fr) minmax(0,1fr) minmax(0,1fr)}.r3 strong{font-size:15.5px;letter-spacing:-.02em}.r3 .x2{font-size:13.5px}.r3 em{font-size:11px;letter-spacing:-.06em;margin-left:3px}.r3>span:first-child{padding-left:0}.r:active,.r3:active{background:var(--hov)}
-.r.new{background:var(--glass);box-shadow:inset 3px 0 var(--buy)}.r3.dl{background:var(--gold);border-color:var(--goldb)}.sec{padding:6px 4px 6px}
+.r.new{background:var(--glass);box-shadow:inset 3px 0 var(--buy)}.r.dl,.r3.dl{background:var(--gold);border-color:var(--goldb)}.sec{padding:6px 4px 6px}
 .g{position:static;height:24px;background:none;border:0;padding:0 5px 0 14px;gap:0 2px}.g span+span{padding-left:5px}
 .ql{position:static;background:none;border:0;padding:2px 4px 9px}.ql::after{height:1px;background:linear-gradient(90deg,var(--sub),transparent)}
 /* 팔자와 사자의 차이가 1bp 이하인 종목만 테두리를 켠다 */
@@ -367,13 +367,14 @@ const mine=b=>star.has(b.id)||(!my.k.size||my.k.has(b.k))&&inR(b,my.r)&&(my.s=='
 // ---- 행 ----
 const dv=q=>q[9]||(/^\d[\d.]*\//.test(q[8])?q[8]:q[0]); // 세트는 두 금리로 적는다(3.515/52)
 // 거래와 함께 또는 그 뒤에 나온 호가만 남긴다. 원문 번호가 없으면 시각으로 본다
-const aft=(l,q)=>{const n=z=>z[7]||[],i=Math.max(-1,...n(q));return l.filter(z=>!/마감|보류|지난/.test(z[5])&&(n(z).length&&i>=0?n(z).some(x=>x>=i):z[4]>q[4]))},noq=(s,c)=>{const e=el('span',c);e.append(el('small','','거래 뒤 '+s+' 없음'));return e},dtag=q=>el('i','deal dn',/^거래|없음/.test(q[0])?'거래됨':'거래 '+dv(q));
+const aft=(l,q)=>{const n=z=>z[7]||[],i=Math.max(-1,...n(q));return l.filter(z=>z[5]=='보류'&&z[4]>=q[4]||!/마감|보류|지난/.test(z[5])&&(n(z).length&&i>=0?n(z).some(x=>x>=i):z[4]>q[4]))},noq=(s,c)=>{const e=el('span',c);e.append(el('small','','거래 뒤 '+s+' 없음'));return e},dtag=q=>el('i','deal dn',/^거래|없음/.test(q[0])?'거래됨':'거래 '+dv(q));
 const cls=q=>/^[\d.]+$/.test(q[0])?'':' x2',flag=q=>q[5]&&q[5]!='정리'?el('i','iss',q[5]):null,name=(b,n)=>{const e=el('b',b.n.length>n?'lg':'');if(star.has(b.id))e.append(el('i','st','★'));e.append(b.n);return e};
 function row(b,base){ // 내 조건: 가장 최근 호가. 거래가 호가보다 나중이면 거래를 보여준다
   const r=el('button','r'),n=el('span'),p=el('span','p'),only=my.s!='모두'&&!star.has(b.id)?my.s:null,done=b.d&&b.d[4]>=Math.max(b.a?.[4]??-1,b.z?.[4]??-1);
   n.append(name(b,12),el('small','',[b.m,ago(b.at)].filter(Boolean).join(' · ')));
   const one=(q,s,c,two)=>{const e=el('span'),v=el('span',c+(/마감|보류/.test(q[5])?' held':'')),f=flag(q);if(f)v.append(f);v.append(el('strong',cls(q),dv(q)));if(!two&&q[1])v.append(el('em','',q[1]));if(q[6])v.append(el('em','chk','확인'));e.append(v,el('small','',s+' '+who(q[2])));if(c!='deal')lit(e,b.id,c=='sell'?'s':'z');return e};
-  if(done)p.append(one(b.d,'거래','deal'));else{const l=[];if(b.a&&only!='사자')l.push([b.a,'팔자','sell']);if(b.z&&only!='팔자')l.push([b.z,'사자','buy']);p.append(...l.map(x=>one(...x,l.length>1)))}
+  if(!done&&b.d&&b.a?.[5]=='보류'){r.classList.add('dl');n.lastChild.append(' · ',dtag(b.d))} // 거래된 뒤 보류: 만기 옆에 거래를 적는다
+  if(done)p.append(one(b.d,'거래','deal'));else{const l=[];if(b.a&&only!='사자')l.push([b.a,'팔자','sell']);if(b.z&&only!='팔자'&&!(l.length&&b.z[5]=='지난'))l.push([b.z,'사자','buy']);p.append(...l.map(x=>one(...x,l.length>1)))}
   if(b.at>=base)r.classList.add('new');else if(b.at<now()-60)r.classList.add('old');r.append(n,p);lit(r,b.id,'t');r.onclick=()=>detail(b.id);return r;
 }
 // 팔자와 사자의 차이(bp). 금리끼리, 금리가 없으면 레벨끼리 잰다. 오래된 것, 발행·입찰, 확인할 것은 재지 않는다
