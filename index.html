@@ -385,9 +385,9 @@ function row3(b,min,deal){ // 전체·거래: 1시간 안의 좋은 가격이 �
   if(deal){const od=d[4]<hot?'od':'',p=el('span',od),w=el('span',od+' wh',who(d[2]));p.append(el('strong','deal'+cls(d),dv(d)));if(d[1])p.append(el('em','deal',d[1]));p.append(el('small','',qty(d[3])||'수량 없음'));w.append(el('small','',d[5]=='정리'?'정리 글':hm(d[4])));r.append(p,w)}
   else if(d){r.classList.add('dl');const a=f(aft(b.sell,d)),z=f(aft(b.buy,d));if(a||z){const m=el('small','dm',b.m?b.m+' ':'');m.append(dtag(d));n.lastChild.replaceWith(m);r.append(a?cell(a,'sell'):noq('팔자','no'),z?cell(z,'buy',0,gapOf(a,z)):noq('사자','no'))}else r.append(cell(d,'deal',1))}else{const a=f(b.sell),z=f(b.buy);r.append(cell(a,'sell'),cell(z,'buy',0,gapOf(a,z)))}lit(r,b.id,'t');if(!deal){lit(r.children[1],b.id,'s');lit(r.children[2],b.id,'z')}r.onclick=()=>detail(b.id);return r;
 }
-// 검색: 만기끼리, 섹터끼리, 이름끼리는 하나만 맞아도 나오고 서로 다른 것끼리는 모두 맞아야 한다
-const kindOf=w=>/^\d{2}[.\/]\d{1,2}([.\/]\d{1,2})?$/.test(w)?'만기':K.some(k=>k.toLowerCase()==w)?'섹터':'이름',hit=(b,w)=>{const k=kindOf(w);return k=='만기'?(b.m+'.').startsWith(w.replace(/\//g,'.')+'.'):k=='섹터'?b.k.toLowerCase()==w:w.split(/\s+/).every(x=>b.hay.includes(x))},words=()=>[...tags,$('q').value.trim().toLowerCase()].filter(Boolean);
-function pick(){const gs={};for(const x of words())(gs[kindOf(x)]??=[]).push(x);return B.filter(b=>(!sec.size||sec.has(b.k))&&inR(b,all)&&Object.values(gs).every(a=>a.some(x=>hit(b,x))))}
+// 검색은 PC 모양의 칸과 같은 것(PC.find)을 쓴다. 구간은 27.8/27.10
+const words=()=>[...tags,$('q').value.trim().toLowerCase()].filter(Boolean);
+function pick(){const w=words(),f=w.length?PC.find(w):()=>true;return B.filter(b=>(!sec.size||sec.has(b.k))&&inR(b,all)&&f(b))}
 // 3개월 구간 → 섹터 → 만기순. 섹터가 달라도 같은 구간이면 한데 모으고, 그 아래에 줄을 한 번 긋는다(1~3월 만기 종목들, 그 아래 27.3)
 function group(a,min,deal){
   if(!a.length)return [];const h=el('div','g'),o=[h],qn=b=>b.ym>FAR?1e6:Math.floor(b.ym/3),g=new Map();h.append(el('span','sb','종목'),...deal?[el('span','deal','거래'),el('span','sb','낸 사람')]:[el('span','sell','팔자'),el('span','buy','사자')]);
@@ -566,7 +566,7 @@ const WIDE=matchMedia('(min-width:760px) and (min-height:480px)'),PC=(()=>{
   function draw(){ // 원문을 끌어서 고르는 동안에는 다시 그리지 않는다
     const s=getSelection();if(on&&was==tab&&String(s)&&s.anchorNode?.parentElement?.closest('#grid .rows'))return;ready();$('pw').hidden=tab=='거래';if(!on)make();if(was!=tab){was=tab;P.forEach(p=>p.show())}else P.forEach(fill)}
   const tabsUp=me=>{$('pv').replaceChildren(...['호가','거래',...me?['통계','브로커','사용자']:[]].map(k=>{const b=el('button','',k);b.setAttribute('aria-pressed',k==(/거래|사용자|통계|브로커/.test(tab)?tab:'호가'));if(k=='사용자')b.dataset.n=waiting||'';b.onclick=()=>go(k=='호가'?'전체':k);return b}))};
-  return {draw,tabsUp,can(){HLP.show();if(!can)unreply();if(WIDE.matches)P.forEach(fill)}}; // 답장 권한이 바뀌면 버튼을 바로 넣거나 뺀다
+  return {draw,tabsUp,find(w){ready();return query(w).hit},can(){HLP.show();if(!can)unreply();if(WIDE.matches)P.forEach(fill)}}; // 답장 권한이 바뀌면 버튼을 바로 넣거나 뺀다
 })();
 const go=k=>{tab=k;tabs();draw();$('list').scrollTop=0;if(k=='사용자')users.load()},wideUp=()=>{document.body.classList.toggle('pc',WIDE.matches);if(WIDE.matches&&!$('sh').hidden){open=null;$('sh').hidden=$('dim').hidden=true}};wideUp();for(const [o,e] of [[WIDE,'change'],[window,'resize']])o.addEventListener(e,()=>{if(document.body.classList.contains('pc')!=WIDE.matches){wideUp();tabs();draw()}});
 
